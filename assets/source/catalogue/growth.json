@@ -1,0 +1,1170 @@
+[
+	{
+		"key": "eloquaTracking",
+		"label": "Oracle Eloqua",
+		"hint": "Oracle Eloqua consent-gated loader",
+		"category": "marketing",
+		"loadNote": "Oracle Eloqua loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the public site id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "123456",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			}
+		],
+		"sampleValues": {
+			"siteId": "123456"
+		},
+		"cleanup": {
+			"cookies": ["ELOQUA", "ELQSTATUS", "ELQOPTOUT", "OPTIN"]
+		}
+	},
+	{
+		"key": "activeCampaignTracking",
+		"label": "ActiveCampaign",
+		"hint": "Site visits for ActiveCampaign contact automation",
+		"category": "marketing",
+		"loadNote": "ActiveCampaign loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "accountId",
+				"label": "Account ID",
+				"help": "Copy the public account id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "123456",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter account id.",
+				"formatError": "Enter a valid account id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			}
+		],
+		"sampleValues": {
+			"accountId": "123456"
+		},
+		"cleanup": {}
+	},
+	{
+		"key": "marketoMunchkin",
+		"label": "Marketo Munchkin",
+		"hint": "Lead scoring and marketing analytics",
+		"category": "marketing",
+		"loadNote": "Marketo Munchkin loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "munchkinId",
+				"label": "Munchkin account ID",
+				"help": "Copy the public munchkin account id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "123-ABC-456",
+				"pattern": "/^[A-Za-z0-9]{3}\\-[A-Za-z0-9]{3}\\-[A-Za-z0-9]{3}$/D",
+				"htmlPattern": "[A-Za-z0-9]{3}-[A-Za-z0-9]{3}-[A-Za-z0-9]{3}",
+				"emptyError": "Enter munchkin account id.",
+				"formatError": "Enter a valid munchkin account id from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"munchkinId": "123-ABC-456"
+		},
+		"cleanup": {
+			"cookies": ["_mkto_trk"]
+		}
+	},
+	{
+		"key": "pardotTracking",
+		"label": "Salesforce Account Engagement",
+		"hint": "B2B visitor tracking with the Account Engagement consent API",
+		"category": "marketing",
+		"loadNote": "Salesforce Account Engagement loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "piAId",
+				"label": "Account ID",
+				"help": "Copy the public account id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "123456",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter account id.",
+				"formatError": "Enter a valid account id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			},
+			{
+				"kind": "text",
+				"name": "piCId",
+				"label": "Campaign ID",
+				"help": "Copy the public campaign id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "654321",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter campaign id.",
+				"formatError": "Enter a valid campaign id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			},
+			{
+				"kind": "text",
+				"name": "piDomain",
+				"label": "Tracker hostname",
+				"help": "Copy the verified tracker hostname from Account Engagement. Enable its consent API. Enter the hostname without https:// or a path.",
+				"placeholder": "go.example.test",
+				"pattern": "/^[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?)+$/D",
+				"htmlPattern": "[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?)+",
+				"emptyError": "Enter tracker hostname.",
+				"formatError": "Enter a valid tracker hostname from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"piAId": "123456",
+			"piCId": "654321",
+			"piDomain": "go.example.test"
+		},
+		"cleanup": {
+			"cookies": ["visitor_id*", "pi_opt_in*"]
+		}
+	},
+	{
+		"key": "attentiveTag",
+		"label": "Attentive",
+		"hint": "SMS and email signup units with on-site event tracking",
+		"category": "marketing",
+		"loadNote": "Attentive loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteSlug",
+				"label": "Site slug",
+				"help": "Copy the segment between cdn.attn.tv/ and /dtag.js from your Attentive tag URL.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter site slug.",
+				"formatError": "Enter a valid site slug from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"siteSlug": "wordpress-qa"
+		},
+		"cleanup": {
+			"cookies": [
+				"_attn_*",
+				"__attentive_*",
+				"attntv_mstore_email",
+				"attntv_mstore_phone"
+			]
+		}
+	},
+	{
+		"key": "customerIo",
+		"label": "Customer.io",
+		"hint": "Website events through Customer.io Data Pipelines",
+		"category": "marketing",
+		"loadNote": "Customer.io loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "writeKey",
+				"label": "Source write key",
+				"help": "Copy the public source write key from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpress_qa_public_key",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter source write key.",
+				"formatError": "Enter a valid source write key from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "choice",
+				"name": "region",
+				"label": "Data region",
+				"help": "Use the region shown in your account settings.",
+				"identifies": true,
+				"defaultValue": "us",
+				"options": [
+					{
+						"value": "us",
+						"label": "US"
+					},
+					{
+						"value": "eu",
+						"label": "EU"
+					}
+				]
+			}
+		],
+		"sampleValues": {
+			"writeKey": "wordpress_qa_public_key",
+			"region": "us"
+		},
+		"cleanup": {
+			"cookies": ["ajs_anonymous_id", "ajs_user_id", "ajs_group_id"],
+			"localStorage": [
+				"ajs_anonymous_id",
+				"ajs_user_id",
+				"ajs_group_id",
+				"ack",
+				"reclaimStart",
+				"reclaimEnd",
+				"inProgress",
+				"queue"
+			]
+		}
+	},
+	{
+		"key": "insiderTag",
+		"label": "Insider",
+		"hint": "Personalized campaigns and customer messaging",
+		"category": "marketing",
+		"loadNote": "Insider loads after an explicit Marketing opt-in with anonymous Other page context. This does not send customer identity, product data or purchase events. Withdrawal sends denial and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "partnerName",
+				"label": "Partner name",
+				"help": "Copy the public partner name assigned by Insider. It is the label before .api.useinsider.com.",
+				"placeholder": "wordpressqa",
+				"pattern": "/^[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?$/D",
+				"htmlPattern": "[A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?",
+				"emptyError": "Enter partner name.",
+				"formatError": "Enter a valid partner name from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "text",
+				"name": "partnerId",
+				"label": "Partner ID",
+				"help": "Copy the public partner id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "123456",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter partner id.",
+				"formatError": "Enter a valid partner id from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"partnerName": "wordpressqa",
+			"partnerId": "123456"
+		},
+		"cleanup": {
+			"cookies": ["spUID"],
+			"localStorage": ["ins-current-currency", "ins-cart-product-list"],
+			"sessionStorage": ["ins-current-currency", "ins-cart-product-list"]
+		}
+	},
+	{
+		"key": "cloudflareZaraz",
+		"label": "Cloudflare Zaraz",
+		"hint": "Consent bridge for tools managed by Zaraz",
+		"category": "necessary",
+		"loadNote": "Syncs explicit choices to an existing Zaraz installation and loads no vendor script. Configure purpose checks in Zaraz and disable automatic pageviews. Unmapped tools and independently loaded scripts remain outside this plugin. Queued events are not replayed.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "analyticsPurpose",
+				"label": "Analytics purpose ID",
+				"help": "Copy the purpose ID from Zaraz Consent Management. Assign every optional tool a purpose and turn off automatic pageviews in Zaraz. Leave unused categories blank.",
+				"placeholder": "purpose-analytics",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter analytics purpose id.",
+				"formatError": "Enter a valid analytics purpose id from the installation snippet.",
+				"identifies": true,
+				"required": false
+			},
+			{
+				"kind": "text",
+				"name": "marketingPurpose",
+				"label": "Marketing purpose ID",
+				"help": "Copy the purpose ID from Zaraz Consent Management. Assign every optional tool a purpose and turn off automatic pageviews in Zaraz. Leave unused categories blank.",
+				"placeholder": "purpose-marketing",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter marketing purpose id.",
+				"formatError": "Enter a valid marketing purpose id from the installation snippet.",
+				"identifies": true,
+				"required": false
+			},
+			{
+				"kind": "text",
+				"name": "functionalityPurpose",
+				"label": "Functionality purpose ID",
+				"help": "Copy the purpose ID from Zaraz Consent Management. Assign every optional tool a purpose and turn off automatic pageviews in Zaraz. Leave unused categories blank.",
+				"placeholder": "purpose-functionality",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter functionality purpose id.",
+				"formatError": "Enter a valid functionality purpose id from the installation snippet.",
+				"identifies": true,
+				"required": false
+			},
+			{
+				"kind": "text",
+				"name": "experiencePurpose",
+				"label": "Experience purpose ID",
+				"help": "Copy the purpose ID from Zaraz Consent Management. Assign every optional tool a purpose and turn off automatic pageviews in Zaraz. Leave unused categories blank.",
+				"placeholder": "purpose-experience",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter experience purpose id.",
+				"formatError": "Enter a valid experience purpose id from the installation snippet.",
+				"identifies": true,
+				"required": false
+			}
+		],
+		"sampleValues": {
+			"analyticsPurpose": "purpose-analytics",
+			"marketingPurpose": "purpose-marketing",
+			"functionalityPurpose": "purpose-functionality",
+			"experiencePurpose": "purpose-experience"
+		},
+		"cleanup": {},
+		"role": "consent-sync"
+	},
+	{
+		"key": "googleTagManager",
+		"label": "Google Tag Manager",
+		"hint": "GTM container script",
+		"category": {
+			"and": ["analytics", "marketing"]
+		},
+		"loadNote": "The container loads only after explicit Analytics and Marketing opt-ins. Configure consent checks for every tag inside GTM and remove duplicate direct installations. Withdrawal updates Google consent and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "id",
+				"label": "Container ID",
+				"help": "Copy the public container id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "GTM-ABC1234",
+				"pattern": "/^GTM\\-[A-Za-z0-9]{4,20}$/D",
+				"htmlPattern": "GTM-[A-Za-z0-9]{4,20}",
+				"emptyError": "Enter container id.",
+				"formatError": "Enter a valid container id from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"id": "GTM-ABC1234"
+		},
+		"cleanup": {}
+	},
+	{
+		"key": "clearbit",
+		"label": "Clearbit",
+		"hint": "Visitor and company enrichment",
+		"category": "marketing",
+		"loadNote": "Clearbit loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "publishableKey",
+				"label": "Publishable key",
+				"help": "Copy the public publishable key from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "pk_wordpress_qa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter publishable key.",
+				"formatError": "Enter a valid publishable key from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"publishableKey": "pk_wordpress_qa"
+		},
+		"cleanup": {}
+	},
+	{
+		"key": "hightouch",
+		"label": "Hightouch",
+		"hint": "Customer data platform events",
+		"category": "analytics",
+		"loadNote": "Hightouch loads after an explicit Analytics opt-in. Configure each downstream destination to require its own purpose. Withdrawal reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "writeKey",
+				"label": "Source write key",
+				"help": "Copy the public source write key from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpress_qa_public_key",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter source write key.",
+				"formatError": "Enter a valid source write key from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageView",
+				"label": "Send a PageView event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"writeKey": "wordpress_qa_public_key",
+			"trackPageView": true
+		},
+		"cleanup": {}
+	},
+	{
+		"key": "rudderstack",
+		"label": "RudderStack",
+		"hint": "Customer data platform events",
+		"category": "analytics",
+		"loadNote": "RudderStack loads after an explicit Analytics opt-in. Configure consent requirements for every destination in RudderStack. Withdrawal reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "writeKey",
+				"label": "Source write key",
+				"help": "Copy the public source write key from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpress_qa_public_key",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter source write key.",
+				"formatError": "Enter a valid source write key from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "text",
+				"name": "dataPlaneUrl",
+				"label": "Data plane URL",
+				"help": "Copy your source HTTPS data plane URL. This is a public collection endpoint, not a control-plane credential.",
+				"placeholder": "https://wordpress-qa.dataplane.example.test",
+				"pattern": "/^https:\\/\\/[^\\s]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s]{1,240}",
+				"emptyError": "Enter data plane url.",
+				"formatError": "Enter a valid data plane url from the installation snippet.",
+				"identifies": true,
+				"format": "url"
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageView",
+				"label": "Send a PageView event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"writeKey": "wordpress_qa_public_key",
+			"dataPlaneUrl": "https://wordpress-qa.dataplane.example.test",
+			"trackPageView": true
+		},
+		"cleanup": {
+			"cookies": ["rl_anonymous_id", "rl_user_id", "rl_trait", "rl_session"],
+			"localStorage": [
+				"rl_anonymous_id",
+				"rl_user_id",
+				"rl_trait",
+				"rl_session"
+			]
+		}
+	},
+	{
+		"key": "segment",
+		"label": "Segment",
+		"hint": "Customer data platform",
+		"category": "analytics",
+		"loadNote": "Segment loads after an explicit Analytics opt-in. Configure each downstream destination to require its own purpose. Withdrawal reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "writeKey",
+				"label": "Source write key",
+				"help": "Copy the public source write key from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpress_qa_public_key",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter source write key.",
+				"formatError": "Enter a valid source write key from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageView",
+				"label": "Send a PageView event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"writeKey": "wordpress_qa_public_key",
+			"trackPageView": true
+		},
+		"cleanup": {
+			"cookies": ["ajs_anonymous_id", "ajs_user_id", "ajs_group_id"],
+			"localStorage": ["ajs_anonymous_id", "ajs_user_id", "ajs_group_id"]
+		}
+	},
+	{
+		"key": "klaviyo",
+		"label": "Klaviyo",
+		"hint": "Email and SMS signup forms and onsite tracking",
+		"category": {
+			"and": ["marketing", "analytics"]
+		},
+		"loadNote": "Klaviyo forms and onsite tracking load only after explicit Marketing and Analytics opt-ins. Cookie consent does not subscribe visitors to email or SMS. Withdrawal reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "publicApiKey",
+				"label": "Public API key",
+				"help": "Copy the six-character public site ID from Klaviyo API keys. Never enter a private pk_ key.",
+				"placeholder": "Ab12Cd",
+				"pattern": "/^[A-Za-z0-9]{6}$/D",
+				"htmlPattern": "[A-Za-z0-9]{6}",
+				"emptyError": "Enter public api key.",
+				"formatError": "Enter a valid public api key from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"publicApiKey": "Ab12Cd"
+		},
+		"cleanup": {
+			"cookies": ["__kla_id", "__kle_id", "datadome"],
+			"localStorage": [
+				"klaviyoOnsite",
+				"__kl_key",
+				"$referrer",
+				"$last_referrer",
+				"kl-post-identification-sync",
+				"ddSession"
+			],
+			"sessionStorage": [
+				"klaviyoPagesVisitCountV2",
+				"klaviyoFormSubmit",
+				"_kx",
+				"ddCookieCandidateDomain"
+			]
+		}
+	},
+	{
+		"key": "metaPixel",
+		"label": "Meta Pixel",
+		"hint": "Facebook/Instagram tracking",
+		"category": "marketing",
+		"loadNote": "Meta Pixel loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "123456789012345",
+				"pattern": "/^[0-9]{15,16}$/D",
+				"htmlPattern": "[0-9]{15,16}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageView",
+				"label": "Send a PageView event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "123456789012345",
+			"trackPageView": true
+		},
+		"cleanup": {
+			"cookies": ["_fbp", "_fbc"]
+		}
+	},
+	{
+		"key": "openaiPixel",
+		"label": "OpenAI Pixel (ChatGPT Ads)",
+		"hint": "ChatGPT Ads conversion measurement",
+		"category": "marketing",
+		"loadNote": "OpenAI Pixel (ChatGPT Ads) loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "wordpress_qa_pixel",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "wordpress_qa_pixel"
+		},
+		"cleanup": {}
+	},
+	{
+		"key": "pinterestTag",
+		"label": "Pinterest Tag",
+		"hint": "Pinterest ads tracking",
+		"category": "marketing",
+		"loadNote": "Pinterest Tag loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "tagId",
+				"label": "Tag ID",
+				"help": "Copy the public tag id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "2613654212508",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter tag id.",
+				"formatError": "Enter a valid tag id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageVisit",
+				"label": "Send a PageVisit event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"tagId": "2613654212508",
+			"trackPageVisit": true
+		},
+		"cleanup": {
+			"cookies": ["_pin_*", "_pinterest_*"]
+		}
+	},
+	{
+		"key": "redditPixel",
+		"label": "Reddit Pixel",
+		"hint": "Reddit ads tracking",
+		"category": "marketing",
+		"loadNote": "Reddit Pixel loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "t2_wordpressqa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageVisit",
+				"label": "Send a PageVisit event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "t2_wordpressqa",
+			"trackPageVisit": true
+		},
+		"cleanup": {
+			"cookies": ["_rdt_*"]
+		}
+	},
+	{
+		"key": "tiktokPixel",
+		"label": "TikTok Pixel",
+		"hint": "TikTok ads tracking",
+		"category": "marketing",
+		"loadNote": "TikTok Pixel loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "CABC123DEF456GHI789J",
+				"pattern": "/^[A-Za-z0-9]{10,64}$/D",
+				"htmlPattern": "[A-Za-z0-9]{10,64}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "CABC123DEF456GHI789J"
+		},
+		"cleanup": {
+			"cookies": ["_ttp", "ttcsid", "ttcsid_*"],
+			"localStorage": ["_ttp", "tt*"],
+			"sessionStorage": ["_ttp", "tt*"]
+		}
+	},
+	{
+		"key": "linkedinInsights",
+		"label": "LinkedIn Insight Tag",
+		"hint": "LinkedIn conversion tracking",
+		"category": "marketing",
+		"loadNote": "LinkedIn Insight Tag loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "id",
+				"label": "Partner ID",
+				"help": "Copy the public partner id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "1234567",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter partner id.",
+				"formatError": "Enter a valid partner id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			}
+		],
+		"sampleValues": {
+			"id": "1234567"
+		},
+		"cleanup": {
+			"cookies": ["li_fat_id"]
+		}
+	},
+	{
+		"key": "microsoftUet",
+		"label": "Microsoft UET",
+		"hint": "Bing Ads tracking",
+		"category": "marketing",
+		"loadNote": "Microsoft UET loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "id",
+				"label": "UET tag ID",
+				"help": "Copy the public uet tag id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "12345678",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter uet tag id.",
+				"formatError": "Enter a valid uet tag id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			}
+		],
+		"sampleValues": {
+			"id": "12345678"
+		},
+		"cleanup": {
+			"cookies": ["_uetvid", "_uetsid"],
+			"localStorage": ["_uetvid", "_uetvid_exp", "_uetsid", "_uetsid_exp"]
+		}
+	},
+	{
+		"key": "snapchatPixel",
+		"label": "Snapchat Pixel",
+		"hint": "Snapchat ads tracking",
+		"category": "marketing",
+		"loadNote": "Snapchat Pixel loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "01234567-89ab-cdef-0123-456789abcdef",
+				"pattern": "/^[A-Za-z0-9\\-]{1,100}$/D",
+				"htmlPattern": "[A-Za-z0-9\\-]{1,100}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageView",
+				"label": "Send a PageView event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "01234567-89ab-cdef-0123-456789abcdef",
+			"trackPageView": true
+		},
+		"cleanup": {
+			"cookies": ["_scid", "_scid_r"]
+		}
+	},
+	{
+		"key": "xPixel",
+		"label": "X (Twitter) Pixel",
+		"hint": "X/Twitter conversion tracking",
+		"category": "marketing",
+		"loadNote": "X (Twitter) Pixel loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "oabcd",
+				"pattern": "/^[A-Za-z0-9]{1,64}$/D",
+				"htmlPattern": "[A-Za-z0-9]{1,64}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "oabcd"
+		},
+		"cleanup": {
+			"cookies": ["_twclid"]
+		}
+	},
+	{
+		"key": "defaultComPixel",
+		"label": "Default",
+		"hint": "Form capture, scheduling and visitor identification",
+		"category": "analytics",
+		"loadNote": "Default loads after an explicit Analytics opt-in and receives the current Analytics and Marketing choices. Form capture and scheduling are controlled by your Default account. Withdrawal sends denial and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "publicKey",
+				"label": "Public workspace key",
+				"help": "Copy the public workspace key from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpress_qa_public_key",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter public workspace key.",
+				"formatError": "Enter a valid public workspace key from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"publicKey": "wordpress_qa_public_key"
+		},
+		"cleanup": {
+			"localStorage": ["_dflt_attr"],
+			"sessionStorage": ["_dflt_wi"]
+		}
+	},
+	{
+		"key": "amazonAdsTag",
+		"label": "Amazon Ads",
+		"hint": "Amazon conversion tracking and advertising audiences",
+		"category": "marketing",
+		"loadNote": "Amazon Ads loads after an explicit Marketing opt-in. This basic tag does not infer visitor country or generate TCF/GPP signals. Confirm account-specific consent requirements with Amazon. Withdrawal reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "tagId",
+				"label": "Tag ID",
+				"help": "Copy the public tag id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "01234567-89ab-cdef-0123-456789abcdef",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter tag id.",
+				"formatError": "Enter a valid tag id from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "choice",
+				"name": "region",
+				"label": "Advertising region",
+				"help": "Use the region in your Amazon Ads installation snippet.",
+				"identifies": true,
+				"defaultValue": "NA",
+				"options": [
+					{
+						"value": "NA",
+						"label": "North America and other supported regions"
+					},
+					{
+						"value": "EU",
+						"label": "Europe"
+					}
+				]
+			},
+			{
+				"kind": "toggle",
+				"name": "trackPageView",
+				"label": "Send a PageView event on every page",
+				"help": "Turn this off if your site sends page views itself.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"tagId": "01234567-89ab-cdef-0123-456789abcdef",
+			"region": "NA",
+			"trackPageView": true
+		},
+		"cleanup": {
+			"cookies": ["ad-id", "ad-privacy"]
+		}
+	},
+	{
+		"key": "hubspot",
+		"label": "HubSpot",
+		"hint": "CRM tracking with consent signals and optional chat",
+		"category": "marketing",
+		"loadNote": "HubSpot loads after an explicit Marketing opt-in and receives the current category choices. Automatic chat is off. Its account settings control child scripts. Withdrawal sends denial and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "portalId",
+				"label": "Hub ID",
+				"help": "Copy the public hub id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "123456",
+				"pattern": "/^[0-9]{1,20}$/D",
+				"htmlPattern": "[0-9]{1,20}",
+				"emptyError": "Enter hub id.",
+				"formatError": "Enter a valid hub id from the installation snippet.",
+				"identifies": true,
+				"format": "integer"
+			},
+			{
+				"kind": "text",
+				"name": "region",
+				"label": "Account region",
+				"help": "Copy the region from your tracking snippet, such as eu1 or na1. Leave blank for the region-independent loader.",
+				"placeholder": "eu1",
+				"pattern": "/^[a-z]{2}[0-9]{1,2}$/D",
+				"htmlPattern": "[a-z]{2}[0-9]{1,2}",
+				"emptyError": "Enter account region.",
+				"formatError": "Enter a valid account region from the installation snippet.",
+				"identifies": true,
+				"required": false
+			}
+		],
+		"sampleValues": {
+			"portalId": "123456",
+			"region": "eu1"
+		},
+		"cleanup": {
+			"cookies": ["__hstc", "__hssc", "__hssrc", "hubspotutk", "__hs_*"],
+			"localStorage": ["__hs*"]
+		}
+	},
+	{
+		"key": "theTradeDeskPixel",
+		"label": "The Trade Desk",
+		"hint": "Universal Pixel conversions and advertising audiences",
+		"category": "marketing",
+		"loadNote": "The Trade Desk loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "advertiserId",
+				"label": "Advertiser ID",
+				"help": "Copy the public advertiser id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpressqa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter advertiser id.",
+				"formatError": "Enter a valid advertiser id from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Universal Pixel ID",
+				"help": "Copy the public universal pixel id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "pixelqa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter universal pixel id.",
+				"formatError": "Enter a valid universal pixel id from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "toggle",
+				"name": "enableCookieSyncing",
+				"label": "Allow cookie syncing",
+				"help": "Cookie syncing stays off unless you enable it. The tag still requires Marketing consent.",
+				"defaultValue": false
+			}
+		],
+		"sampleValues": {
+			"advertiserId": "wordpressqa",
+			"pixelId": "pixelqa",
+			"enableCookieSyncing": false
+		},
+		"cleanup": {
+			"cookies": ["TDID"]
+		}
+	},
+	{
+		"key": "liveIntentTag",
+		"label": "LiveIntent",
+		"hint": "LiveConnect identity resolution and conversion events",
+		"category": "marketing",
+		"loadNote": "LiveIntent loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "tagId",
+				"label": "Tag ID",
+				"help": "Copy the filename without .min.js from your LiveConnect tag. Confirm any account-specific TCF or GPP requirements with LiveIntent.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter tag id.",
+				"formatError": "Enter a valid tag id from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"tagId": "wordpress-qa"
+		},
+		"cleanup": {
+			"cookies": [
+				"_lc2_fpi",
+				"_lc2_fpi_js",
+				"_li_dcdm_c",
+				"_li_ss",
+				"lidids.*"
+			],
+			"localStorage": ["_li_duid", "_li_ss"]
+		}
+	},
+	{
+		"key": "adrollPixel",
+		"label": "AdRoll",
+		"hint": "Retargeting audiences and conversion tracking",
+		"category": "marketing",
+		"loadNote": "AdRoll loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "advertiserId",
+				"label": "Advertiser ID",
+				"help": "Copy the public advertiser id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "WORDPRESSQAADVERTISER",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter advertiser id.",
+				"formatError": "Enter a valid advertiser id from the installation snippet.",
+				"identifies": true
+			},
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "WORDPRESSQAPIXEL",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"advertiserId": "WORDPRESSQAADVERTISER",
+			"pixelId": "WORDPRESSQAPIXEL"
+		},
+		"cleanup": {
+			"cookies": ["__adroll*", "__ar_v4"],
+			"localStorage": ["__adroll_consent_data"],
+			"sessionStorage": ["adroll_tpc", "adroll_flgs"]
+		}
+	},
+	{
+		"key": "vector",
+		"label": "Vector",
+		"hint": "Visitor identification for advertising audiences",
+		"category": "marketing",
+		"loadNote": "Vector loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "pixelId",
+				"label": "Pixel ID",
+				"help": "In Meta Events Manager, open Data sources and copy the 15 or 16 digit pixel ID.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter a pixel ID.",
+				"formatError": "A pixel ID is 15 or 16 digits, such as 123456789012345.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"pixelId": "wordpress-qa"
+		},
+		"cleanup": {
+			"cookies": ["vector_visitor_id", "_lc2_fpi", "_lc2_fpi_js", "_li_dcdm_c"],
+			"localStorage": ["vector_pixel_*", "_li_duid"],
+			"sessionStorage": ["vector_pixel_*"]
+		}
+	},
+	{
+		"key": "rb2b",
+		"label": "RB2B",
+		"hint": "Website visitor identification for sales outreach",
+		"category": "marketing",
+		"loadNote": "RB2B loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "accountKey",
+				"label": "Account key",
+				"help": "Authorize this site in RB2B, then copy the public account key from Script Setup.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter account key.",
+				"formatError": "Enter a valid account key from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"accountKey": "wordpress-qa"
+		},
+		"cleanup": {
+			"cookies": ["_reb2*"],
+			"localStorage": ["_reb2*"]
+		}
+	},
+	{
+		"key": "clay",
+		"label": "Clay",
+		"hint": "Website visitor company identification",
+		"category": "marketing",
+		"loadNote": "Clay loads after an explicit Marketing opt-in. Withdrawal revokes permission and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the public site id from your installation snippet. Do not enter a private API secret.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id from the installation snippet.",
+				"identifies": true
+			}
+		],
+		"sampleValues": {
+			"siteId": "wordpress-qa"
+		},
+		"cleanup": {
+			"cookies": ["claydar_*", "__sn_tld_probe"],
+			"localStorage": ["claydar_*", "spotter_data"],
+			"sessionStorage": ["radar_sn_*", "spotter_data"]
+		}
+	}
+]

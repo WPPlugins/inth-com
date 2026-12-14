@@ -1,0 +1,185 @@
+{
+  "sourceRevision": "e27a3698322681edb95b7a584040269be65782d7",
+  "pluginVersion": "1.0.1",
+  "runtimeVersion": "1.0.2",
+  "runtimeSha256": "aa3cebaa5dcb6cef22bdd092f92b3af183090a1c2877067d5a5810cdc1ab1aad",
+  "sourceLockSha256": "c1d67e4a8314ccee414b778d387d428fd71f629e8febc355aba3623d2b41e6b5",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "assets/LICENSE-base-x.txt",
+      "sha256": "a192bdfbed999ea06e52a3f5a85dd27dfed6ff3ad5a55050b345baba31afb0de"
+    },
+    {
+      "path": "assets/LICENSE-inth.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "assets/LICENSE-valibot.txt",
+      "sha256": "1ca6c9ca372cffe26c313464b9d9f0aef2417b27b2bad20396f4769005122d4d"
+    },
+    {
+      "path": "assets/THIRD-PARTY.txt",
+      "sha256": "e743da37936c6fbadea9f46410082e2db0ca8606f63021357a8df3a0196c6e55"
+    },
+    {
+      "path": "assets/admin.css",
+      "sha256": "497e9514f113b23f1112db9b2fee5be53b6df548201debb934b09a3bf141184e"
+    },
+    {
+      "path": "assets/admin.js",
+      "sha256": "6eac015f1c7efbdfa10fff1276253dafe74ca9715538fca98b992da62f1be794"
+    },
+    {
+      "path": "assets/integrations.js",
+      "sha256": "7678442395a7affc288868f0279dbdeb8ef855646f39cdf93d506a5a457dd93b"
+    },
+    {
+      "path": "assets/inth-logo.svg",
+      "sha256": "58ffc3c9661a4070234bf2a2fe52abaac5d4967ba316100229d072a5a3bbcd74"
+    },
+    {
+      "path": "assets/inth-wordmark.svg",
+      "sha256": "865777f3dd950b0b10d0b17d46dc288cd241abeb7eb6474c27eb010d6eeb0c94"
+    },
+    {
+      "path": "assets/inth.agent.js",
+      "sha256": "c922087dd1be6d1edd7cb558ef3ef506224ada9792b2e5b9d7e5473593e3786b"
+    },
+    {
+      "path": "assets/inth.js",
+      "sha256": "aa3cebaa5dcb6cef22bdd092f92b3af183090a1c2877067d5a5810cdc1ab1aad"
+    },
+    {
+      "path": "assets/inth.manifests.js",
+      "sha256": "21ed98e006f0b29eff316925d01f38b4c2feba0a9912ac09f7342b7ecb9289e2"
+    },
+    {
+      "path": "assets/inth.session.js",
+      "sha256": "e8453cc133d2ee63a2ac1af8f083913760538935d5e8907c1cf45cbfa1060426"
+    },
+    {
+      "path": "assets/source/BUILD.md",
+      "sha256": "db567b317b6626635bd6391d56c2ff39f54c189b8958bb1d37fc38ac6aa707d1"
+    },
+    {
+      "path": "assets/source/admin/app.tsx",
+      "sha256": "7e86bf8b1c8bef873671b478d46b92489375b233a6412b23b8464e19ae085fc1"
+    },
+    {
+      "path": "assets/source/admin/dashboard.tsx",
+      "sha256": "bd5cf072190172fe14f15d54bd06ebbb32109e8dbd51592b46bac0dd73966863"
+    },
+    {
+      "path": "assets/source/admin/integrations.tsx",
+      "sha256": "bf439bce5aaa07d16ceb35b4368bcc713b344fd68c43f1227f6bcebe3cc2e01d"
+    },
+    {
+      "path": "assets/source/admin/jsx-runtime.ts",
+      "sha256": "fe359cc324b5622cf5ff236ae44a7da2162d76d0b92feb8f4d2aab796374acf0"
+    },
+    {
+      "path": "assets/source/admin/main.tsx",
+      "sha256": "46bf95a844acd4db6c63d1dd6af110c41a89a5fe39050a09206dc3e57c640288"
+    },
+    {
+      "path": "assets/source/admin/model.ts",
+      "sha256": "be74acd6299d94dc46874b943318b8997bbb39048362d80197b810ce20d7dbeb"
+    },
+    {
+      "path": "assets/source/admin/settings.tsx",
+      "sha256": "7242c69180dd81ff5020c44cf582792d8a207275487e0c3f5276c5720a8df4fa"
+    },
+    {
+      "path": "assets/source/admin/shared.tsx",
+      "sha256": "5beb3ada4cd081f1a314c3b6fe41774631aa800367ae9e99f1c12752f959cb8a"
+    },
+    {
+      "path": "assets/source/admin/types.ts",
+      "sha256": "66de5b06053560c6f46b644ba6d9d7b2951880e2f6642eb401e87e07e631998f"
+    },
+    {
+      "path": "assets/source/build-runtime.mjs",
+      "sha256": "d11e5208b3dc3ebe535df9a57e6964adfab04c8f0058cb6d32ddf3d7d6e3ab83"
+    },
+    {
+      "path": "assets/source/catalogue/analytics.json",
+      "sha256": "fe9ae352568baa7d5e58af105a5cccc090c2c5d535e2374a1a20a1d8095ac6b0"
+    },
+    {
+      "path": "assets/source/catalogue/analytics.ts",
+      "sha256": "f8a30b6618db26d4373a5bb9a2a04a4d2476c036f7576943e4613398de4df081"
+    },
+    {
+      "path": "assets/source/catalogue/functional.json",
+      "sha256": "47567a7cc70fc7f1ec26777fbd751134d4bcb288fa352e8c2fad3e55499eff10"
+    },
+    {
+      "path": "assets/source/catalogue/functional.ts",
+      "sha256": "68636985c9ead2c97f0cea89d22ee729c4aab9618cf6971399c3e3d22c89d659"
+    },
+    {
+      "path": "assets/source/catalogue/growth.json",
+      "sha256": "83a16433f9f3f8b4a92418034f7c8997f231f9ee773439ad82acba64e0bc5470"
+    },
+    {
+      "path": "assets/source/catalogue/growth.ts",
+      "sha256": "3109b4b99772051a8127e27cb8bec7fe89e8f517f82e3f7aa4d535e2b693e1c3"
+    },
+    {
+      "path": "assets/source/catalogue/index.ts",
+      "sha256": "78171b93d993eb706f9d174e2c231cf606224bf5162e485471e52036d7894227"
+    },
+    {
+      "path": "assets/source/catalogue/types.ts",
+      "sha256": "fce5a61bc792f98b7b67ef6d9017d342bd95ba87fd2c1abe669270611a3f1569"
+    },
+    {
+      "path": "assets/source/consent-permission.ts",
+      "sha256": "1a2304fdd592ebd9bc0b26a68d3e46775d767be9b2f52477a4a37d6d896641d1"
+    },
+    {
+      "path": "assets/source/integrations.ts",
+      "sha256": "11430a3d2066164b5dfa92b7ac555e63a6606a58add07264763b867c6df228e4"
+    },
+    {
+      "path": "assets/source/package-lock.json",
+      "sha256": "c1d67e4a8314ccee414b778d387d428fd71f629e8febc355aba3623d2b41e6b5"
+    },
+    {
+      "path": "assets/source/package.json",
+      "sha256": "b5b2bb8cd542624c6fff8e069ef6dddc2f0c066260e40d324421254b73ed77a2"
+    },
+    {
+      "path": "assets/source/plugin-runtime-browser.ts",
+      "sha256": "bf5596349378c712b33d952ec96a27606758d457bc72115dbf11dacbcbb9df2e"
+    },
+    {
+      "path": "includes/class-inth-consent-integrations.php",
+      "sha256": "574390ce612f2c7e9bb6b874fd828306df70a5825e9d08b1f820b70e0e0a2060"
+    },
+    {
+      "path": "includes/class-inth-consent.php",
+      "sha256": "e92e8532b3e601da0385291f9b868127772b29cd4fee768c5bf31e7a444b2ca4"
+    },
+    {
+      "path": "includes/integration-catalogue.php",
+      "sha256": "6fd8c914d9b166651d57a436021bd298a8188475d967d430a0ba1c6154cdd703"
+    },
+    {
+      "path": "inth-com.php",
+      "sha256": "de7c2ae9d498a37f67900be874b34e84d5126e9cf10f579538bfe1b2055a550e"
+    },
+    {
+      "path": "readme.txt",
+      "sha256": "c395f4739cea553cccd68614854a24aa0956a0770e07ab7a0df1a48e291b2a02"
+    },
+    {
+      "path": "uninstall.php",
+      "sha256": "91dffc347be2856cf2d2a1dc8894346a887dd880f2499d658013dbea9f537bdb"
+    }
+  ]
+}

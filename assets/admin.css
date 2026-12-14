@@ -1,0 +1,556 @@
+/* Layout for the Inth admin pages. Controls, cards and notices come from
+   @wordpress/components (the wp-components stylesheet); this file only places
+   them and adds the top bar. Every rule is scoped to .inth-consent-admin. */
+.inth-consent-admin {
+	--inth-ink: #1e1e1e;
+	/* WordPress's secondary text grey; passes 4.5:1 on white and on #f0f0f1 */
+	--inth-muted: #646970;
+	--inth-rule: #e0e0e0;
+	--inth-accent: var(--wp-admin-theme-color, #3858e9);
+	--inth-success: #00a32a;
+	--inth-warning: #dba617;
+	--inth-danger: #d63638;
+	/* Padding, not a child margin, so the gap above the bar does not collapse into .wrap */
+	padding: 10px 0 24px;
+	color: var(--inth-ink);
+	font-size: 13px;
+	line-height: 1.5;
+}
+.inth-consent-admin * {
+	box-sizing: border-box;
+}
+.inth-consent-admin .wp-header-end {
+	display: none;
+}
+
+/* Top bar: a floating card in the content column, styled like the
+   wp-components cards below it. */
+.inth-consent-admin .inth-topbar {
+	max-width: 1240px;
+	margin: 0 0 20px;
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 10%);
+}
+.inth-consent-admin .inth-topbar-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-height: 56px;
+	padding: 0 12px 0 24px;
+}
+.inth-consent-admin .inth-wordmark {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin: 0 12px 0 0;
+	padding: 0 20px 0 0;
+	line-height: 1;
+}
+.inth-consent-admin .inth-wordmark::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 0;
+	width: 1px;
+	height: 24px;
+	background: var(--inth-rule);
+	transform: translateY(-50%);
+}
+.inth-consent-admin .inth-brand-logo {
+	display: block;
+	width: auto;
+	height: 18px;
+}
+.inth-consent-admin .inth-tabs {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	overflow-x: auto;
+}
+.inth-consent-admin .inth-tabs a {
+	display: flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 12px;
+	border-radius: 4px;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		background-color 100ms ease-out,
+		color 100ms ease-out;
+}
+.inth-consent-admin .inth-tabs a:hover {
+	background: #f6f7f7;
+	color: var(--inth-ink);
+}
+.inth-consent-admin .inth-tabs a[aria-current="page"] {
+	background: #f0f0f1;
+	color: var(--inth-ink);
+	font-weight: 600;
+}
+/* Replace core's a:focus ring, which the scrolling tab strip clips, with an
+   inset ring that stays inside the pill and shows for keyboard focus only */
+.inth-consent-admin .inth-tabs a:focus {
+	outline: none;
+	box-shadow: none;
+}
+.inth-consent-admin .inth-tabs a:focus-visible {
+	/* Transparent outline keeps a visible ring in Windows high-contrast mode */
+	outline: 2px solid transparent;
+	box-shadow: inset 0 0 0 2px var(--inth-accent);
+}
+.inth-consent-admin .inth-topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-left: auto;
+	padding-left: 16px;
+}
+.inth-consent-admin .inth-topbar-project {
+	max-width: 220px;
+	overflow: hidden;
+	color: var(--inth-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.inth-consent-admin .components-button.inth-topbar-link {
+	gap: 4px;
+	font-weight: 500;
+}
+.inth-consent-admin .inth-topbar-link svg {
+	fill: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+	.inth-consent-admin .inth-tabs a {
+		transition: none;
+	}
+}
+.inth-consent-admin > .notice,
+.inth-consent-admin .inth-page {
+	max-width: 1240px;
+}
+.inth-consent-admin > .notice {
+	margin: 0 0 20px;
+}
+
+/* Grid */
+.inth-consent-admin .inth-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 20px;
+}
+/* Cards in a row share its height, so each row reads as one band */
+.inth-consent-admin .inth-grid > .inth-card > .components-card {
+	height: 100%;
+}
+.inth-consent-admin .inth-span-4 {
+	grid-column: span 4;
+}
+.inth-consent-admin .inth-span-6 {
+	grid-column: span 6;
+}
+.inth-consent-admin .inth-span-8 {
+	grid-column: span 8;
+}
+.inth-consent-admin .inth-span-12 {
+	grid-column: 1 / -1;
+}
+.inth-consent-admin .inth-aside {
+	display: grid;
+	align-content: start;
+	gap: 20px;
+}
+
+/* Cards: wp-components Card, with a heading row */
+.inth-consent-admin .inth-card .components-card__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+}
+.inth-consent-admin .inth-card-title {
+	margin: 0;
+	color: var(--inth-ink);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.inth-consent-admin .components-card__body > :first-child {
+	margin-top: 0;
+}
+.inth-consent-admin .components-card__body > :last-child {
+	margin-bottom: 0;
+}
+.inth-consent-admin .inth-action-notice {
+	margin: 0 0 20px;
+}
+.inth-consent-admin .inth-action-notice:focus-visible {
+	outline: 2px solid var(--inth-accent);
+	outline-offset: 2px;
+}
+.inth-consent-admin .components-notice {
+	margin: 0 0 16px;
+}
+.inth-consent-admin .inth-action-notice .components-notice {
+	margin-bottom: 0;
+}
+.inth-consent-admin .components-notice p {
+	margin: 0;
+}
+.inth-consent-admin .components-notice form {
+	margin-top: 8px;
+}
+.inth-consent-admin p {
+	margin: 0 0 12px;
+}
+.inth-consent-admin .inth-lede {
+	font-size: 14px;
+}
+.inth-consent-admin .inth-help {
+	color: var(--inth-muted);
+	font-size: 12px;
+}
+.inth-consent-admin .inth-count {
+	color: var(--inth-muted);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.inth-consent-admin .inth-actions,
+.inth-consent-admin .inth-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.inth-consent-admin .inth-form-actions {
+	margin-top: 20px;
+}
+
+/* Status: a coloured icon beside dark text */
+.inth-consent-admin .inth-status {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 4px;
+	color: var(--inth-ink);
+	font-weight: 500;
+	white-space: nowrap;
+}
+.inth-consent-admin .inth-status svg {
+	flex-shrink: 0;
+	fill: var(--inth-muted);
+}
+.inth-consent-admin .inth-status:is([data-tone="done"], [data-tone="on"]) svg {
+	fill: var(--inth-success);
+}
+.inth-consent-admin .inth-status[data-tone="urgent"] svg {
+	fill: var(--inth-danger);
+}
+.inth-consent-admin .inth-status:is([data-tone="todo"], [data-tone="waiting"], [data-tone="paused"]) svg {
+	fill: var(--inth-warning);
+}
+.inth-consent-admin .inth-status:is([data-tone="optional"], [data-tone="check"]) svg {
+	fill: var(--inth-accent);
+}
+
+/* Setup progress */
+.inth-consent-admin .inth-meter {
+	height: 8px;
+	margin: 0 0 8px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: #f0f0f0;
+}
+.inth-consent-admin .inth-meter span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--inth-accent);
+}
+.inth-consent-admin .inth-tasks .components-button.is-link {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+/* Rows: setup tasks, the dashboard integrations list and the integration list */
+.inth-consent-admin :is(.inth-tasks, .inth-rows, .inth-integration-list, .inth-tools) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+/* wp-admin gives every li a 6px bottom margin */
+.inth-consent-admin :is(.inth-tasks, .inth-rows, .inth-integration-list, .inth-tools) > li {
+	margin-bottom: 0;
+}
+.inth-consent-admin .inth-integration-list {
+	margin-bottom: 16px;
+}
+.inth-consent-admin .inth-picker [data-inth-count] {
+	margin: 8px 0;
+}
+.inth-consent-admin :is(.inth-tasks, .inth-rows) > li,
+.inth-consent-admin .inth-integration-row {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+	padding: 12px 0;
+}
+.inth-consent-admin :is(.inth-tasks, .inth-rows, .inth-integration-list) > li + li {
+	border-top: 1px solid var(--inth-rule);
+}
+.inth-consent-admin .inth-tasks .inth-status {
+	min-width: 132px;
+}
+.inth-consent-admin :is(.inth-task-text, .inth-row-name, .inth-integration-summary) {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.inth-consent-admin .inth-rows {
+	margin-bottom: 16px;
+}
+.inth-consent-admin .inth-row-name {
+	font-weight: 500;
+}
+.inth-consent-admin .inth-integration-summary h3 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+.inth-consent-admin .inth-integration-summary p {
+	margin: 2px 0 0;
+	overflow-wrap: anywhere;
+}
+.inth-consent-admin .inth-empty {
+	padding: 16px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	color: var(--inth-muted);
+}
+.inth-consent-admin dl.inth-facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0 0 12px;
+}
+.inth-consent-admin dl.inth-facts-stacked {
+	grid-template-columns: 1fr;
+}
+.inth-consent-admin .inth-facts dt {
+	color: var(--inth-muted);
+	font-size: 12px;
+}
+.inth-consent-admin .inth-facts dd {
+	margin: 2px 0 0;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+.inth-consent-admin .inth-checklist {
+	margin: 0 0 12px;
+	padding-left: 20px;
+}
+.inth-consent-admin ul.inth-checklist {
+	list-style: disc;
+}
+.inth-consent-admin .inth-checklist li + li {
+	margin-top: 6px;
+}
+
+/* Get started */
+.inth-consent-admin .inth-welcome {
+	max-width: 760px;
+}
+.inth-consent-admin .inth-steps {
+	margin: 20px 0 24px;
+	padding: 0;
+	list-style: none;
+	counter-reset: inth-step;
+}
+.inth-consent-admin .inth-steps li {
+	position: relative;
+	margin: 0;
+	padding: 0 0 20px 44px;
+	counter-increment: inth-step;
+}
+.inth-consent-admin .inth-steps li::before {
+	content: counter(inth-step);
+	position: absolute;
+	top: -2px;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--inth-ink);
+	border-radius: 50%;
+	background: #ffffff;
+	font-size: 12px;
+	font-weight: 600;
+}
+.inth-consent-admin .inth-steps li:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 30px;
+	bottom: 2px;
+	left: 13px;
+	width: 1px;
+	background: var(--inth-rule);
+}
+.inth-consent-admin .inth-steps li[data-state="current"]::before {
+	border-color: var(--inth-accent);
+	background: var(--inth-accent);
+	color: #ffffff;
+}
+.inth-consent-admin .inth-steps :is(strong, span) {
+	display: block;
+}
+.inth-consent-admin .inth-steps span {
+	color: var(--inth-muted);
+}
+
+/* Settings and integration forms */
+.inth-consent-admin .inth-settings-form .components-toggle-control + .components-toggle-control,
+.inth-consent-admin .inth-field + .inth-field {
+	margin-top: 20px;
+}
+.inth-consent-admin .inth-editor {
+	margin: 0 0 12px;
+	padding: 20px;
+	border: 1px solid var(--inth-rule);
+	border-radius: 4px;
+	background: #fcfcfc;
+}
+.inth-consent-admin .inth-editor .components-text-control__input {
+	max-width: 420px;
+}
+.inth-consent-admin .inth-field-error {
+	margin: 6px 0 0;
+	color: var(--inth-danger);
+	font-weight: 500;
+}
+.inth-consent-admin .inth-category {
+	margin: 20px 0;
+	padding: 12px 0;
+	border-block: 1px solid var(--inth-rule);
+}
+.inth-consent-admin .inth-category p {
+	margin: 0;
+}
+.inth-consent-admin .inth-category .inth-help {
+	margin-top: 4px;
+}
+.inth-consent-admin .inth-remove-form {
+	margin-top: 16px;
+}
+
+/* Tool picker */
+.inth-consent-admin .inth-picker {
+	margin-top: 16px;
+	padding: 20px;
+	border: 1px solid var(--inth-rule);
+	border-radius: 4px;
+}
+.inth-consent-admin .inth-picker h3 {
+	margin: 0 0 12px;
+	font-size: 14px;
+}
+.inth-consent-admin .inth-tools {
+	max-height: 360px;
+	margin: 0 0 12px;
+	overflow-y: auto;
+	border: 1px solid var(--inth-rule);
+	border-radius: 4px;
+}
+.inth-consent-admin .inth-tools li + li {
+	border-top: 1px solid var(--inth-rule);
+}
+.inth-consent-admin .components-button.inth-tool {
+	display: grid;
+	width: 100%;
+	height: auto;
+	padding: 10px 12px;
+	border-radius: 0;
+	text-align: left;
+	justify-content: stretch;
+	gap: 2px;
+}
+.inth-consent-admin .inth-tool-name {
+	font-weight: 500;
+}
+.inth-consent-admin .inth-tool-added {
+	color: var(--inth-muted);
+	font-size: 12px;
+}
+.inth-consent-admin .inth-footer {
+	margin-top: 24px;
+	color: var(--inth-muted);
+	font-size: 12px;
+}
+.inth-consent-admin .inth-footer p {
+	margin: 0 0 6px;
+}
+
+@media (max-width: 1100px) {
+	.inth-consent-admin :is(.inth-span-4, .inth-span-6, .inth-span-8) {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 960px) {
+	.inth-consent-admin .inth-topbar-project {
+		display: none;
+	}
+}
+@media (max-width: 600px) {
+	.inth-consent-admin .inth-topbar {
+		margin-bottom: 16px;
+	}
+	.inth-consent-admin .inth-topbar-inner {
+		padding: 0 8px 0 12px;
+	}
+	.inth-consent-admin .inth-wordmark {
+		min-height: 52px;
+	}
+	.inth-consent-admin .inth-wordmark::after {
+		display: none;
+	}
+	.inth-consent-admin .inth-tabs {
+		order: 3;
+		width: calc(100% + 20px);
+		margin: 0 -8px 0 -12px;
+		padding: 6px 8px;
+		border-top: 1px solid var(--inth-rule);
+	}
+	.inth-consent-admin .inth-tabs a {
+		min-height: 40px;
+	}
+}
+@media (max-width: 600px) {
+	.inth-consent-admin dl.inth-facts {
+		grid-template-columns: 1fr;
+	}
+	.inth-consent-admin .inth-tasks > li {
+		flex-wrap: wrap;
+		gap: 6px 12px;
+	}
+	/* Name and ID take the first line; status and Edit share the next */
+	.inth-consent-admin :is(.inth-integration-row, .inth-rows > li) {
+		flex-wrap: wrap;
+		gap: 8px 12px;
+	}
+	.inth-consent-admin .inth-integration-summary {
+		flex-basis: 100%;
+	}
+	.inth-consent-admin .inth-task-text {
+		flex-basis: 100%;
+		order: 2;
+	}
+	.inth-consent-admin .inth-tasks .components-button {
+		order: 3;
+	}
+}

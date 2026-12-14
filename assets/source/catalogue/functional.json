@@ -1,0 +1,511 @@
+[
+	{
+		"key": "ada",
+		"label": "Ada",
+		"hint": "Customer support through Ada Messaging",
+		"category": "functionality",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "handle",
+				"label": "Agent handle",
+				"help": "Copy the public AI Agent handle supplied by Ada.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter an agent handle.",
+				"formatError": "Check the agent handle from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "cluster",
+				"label": "Cluster",
+				"help": "Optional. Use the regional cluster or domain supplied by Ada.",
+				"placeholder": "eu",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a cluster.",
+				"formatError": "Check the cluster from your installation settings.",
+				"identifies": true,
+				"required": false,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "domain",
+				"label": "Domain",
+				"help": "Optional. Use the base-domain segment supplied by Ada.",
+				"placeholder": "ada.support",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a domain.",
+				"formatError": "Check the domain from your installation settings.",
+				"identifies": true,
+				"required": false,
+				"maxLength": 200,
+				"defaultValue": ""
+			}
+		],
+		"sampleValues": {
+			"handle": "wordpress-qa",
+			"cluster": "",
+			"domain": ""
+		},
+		"cleanup": {
+			"localStorage": [
+				"ada-embed*",
+				"ada-functional-storage",
+				"ada-messaging-sdk-rollout:*"
+			],
+			"sessionStorage": ["ada-embed*", "ada-functional-storage"]
+		},
+		"loadNote": "Ada loads after an explicit Functionality opt-in. Withdrawal stops the widget and reloads the page. Conversation history on Ada is retained."
+	},
+	{
+		"key": "gorgiasChat",
+		"label": "Gorgias Chat",
+		"hint": "Customer support through Gorgias Chat",
+		"category": {
+			"and": ["functionality", "analytics"]
+		},
+		"fields": [
+			{
+				"kind": "text",
+				"name": "appKey",
+				"label": "App key",
+				"help": "Copy the public app key from the Gorgias Chat installation snippet.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter an app key.",
+				"formatError": "Check the app key from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "choice",
+				"name": "version",
+				"label": "Snippet version",
+				"help": "Use the version of your Gorgias Chat installation snippet.",
+				"defaultValue": "3",
+				"identifies": true,
+				"options": [
+					{
+						"value": "3",
+						"label": "Version 3",
+						"help": "The current bundle-loader installation."
+					},
+					{
+						"value": "2",
+						"label": "Version 2",
+						"help": "For an existing applicationId installation."
+					}
+				]
+			}
+		],
+		"sampleValues": {
+			"appKey": "wordpress-qa",
+			"version": "3"
+		},
+		"cleanup": {
+			"localStorage": ["gorgias.*"]
+		},
+		"loadNote": "Gorgias Chat loads after explicit Functionality and Analytics opt-ins. Its analytics switch runs only after the widget is ready, so both choices are required. Withdrawal reloads the page."
+	},
+	{
+		"key": "zendeskWidget",
+		"label": "Zendesk Messaging",
+		"hint": "Customer support through Zendesk Messaging",
+		"category": "functionality",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "key",
+				"label": "Widget key",
+				"help": "In Zendesk Admin Center, open your Messaging widget and copy its installation key.",
+				"placeholder": "00000000-1111-4222-8333-444444444444",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a widget key.",
+				"formatError": "Check the widget key from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			}
+		],
+		"sampleValues": {
+			"key": "00000000-1111-4222-8333-444444444444"
+		},
+		"cleanup": {
+			"localStorage": ["ZD-*"],
+			"sessionStorage": ["ZD-*"]
+		},
+		"loadNote": "Zendesk loads after an explicit Functionality opt-in. Analytics storage also requires Analytics consent. Withdrawal requests storage cleanup and reloads the page."
+	},
+	{
+		"key": "optimizelyWeb",
+		"label": "Optimizely Web Experimentation",
+		"hint": "Website experiments and personalization",
+		"category": "experience",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "projectId",
+				"label": "Project number",
+				"help": "Copy the project number before .js in your Optimizely snippet.",
+				"placeholder": "12345678",
+				"pattern": "/^[0-9]{1,30}$/D",
+				"htmlPattern": "[0-9]{1,30}",
+				"emptyError": "Enter a project ID.",
+				"formatError": "Check the project ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			}
+		],
+		"sampleValues": {
+			"projectId": "12345678"
+		},
+		"cleanup": {
+			"cookies": [
+				"optimizelyEndUserId",
+				"optimizelySession",
+				"optimizelyRedirectData",
+				"optimizelyDomainTestCookie"
+			],
+			"localStorage": ["optimizely_data$$*"]
+		},
+		"loadNote": "Optimizely loads after an explicit Experience opt-in. Experiments may change the page after consent. Withdrawal reloads the page to stop the running SDK."
+	},
+	{
+		"key": "dynamicYield",
+		"label": "Dynamic Yield",
+		"hint": "On-site personalization and recommendations",
+		"category": "experience",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "sectionId",
+				"label": "Section ID",
+				"help": "Copy the public section ID from the Dynamic Yield installation snippet.",
+				"placeholder": "1234567",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a section ID.",
+				"formatError": "Check the section ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "choice",
+				"name": "region",
+				"label": "Data region",
+				"help": "Use the region where your account was created.",
+				"defaultValue": "us",
+				"identifies": true,
+				"options": [
+					{
+						"value": "us",
+						"label": "US",
+						"help": "United States"
+					},
+					{
+						"value": "eu",
+						"label": "EU",
+						"help": "European Union"
+					}
+				]
+			}
+		],
+		"sampleValues": {
+			"sectionId": "1234567",
+			"region": "us"
+		},
+		"cleanup": {
+			"cookies": ["_dy*", "dy_fs_page"],
+			"localStorage": ["_dy*"],
+			"sessionStorage": ["_dyaud_sess", "_dy_cs_session_items"]
+		},
+		"loadNote": "Dynamic Yield loads after an explicit Experience opt-in. Enable Active Cookie Consent in your Dynamic Yield account. Withdrawal updates consent and reloads the page."
+	},
+	{
+		"key": "adobeTarget",
+		"label": "Adobe Target",
+		"hint": "Website experiments and personalized offers",
+		"category": "experience",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "scriptUrl",
+				"label": "at.js URL",
+				"help": "Enter the HTTPS URL where you host your Adobe Target at.js download.",
+				"placeholder": "https://scripts.example.test/at.js",
+				"pattern": "~^https://\\S{1,500}$~D",
+				"htmlPattern": "https://\\S+",
+				"emptyError": "Enter an HTTPS at.js URL.",
+				"formatError": "Check the at.js url from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 512,
+				"defaultValue": "",
+				"format": "url"
+			}
+		],
+		"sampleValues": {
+			"scriptUrl": "https://scripts.example.test/at.js"
+		},
+		"cleanup": {
+			"cookies": ["mbox", "mboxEdgeCluster", "at_check"]
+		},
+		"loadNote": "Adobe Target at.js loads after an explicit Experience opt-in with Adobe opt-in support enabled. Withdrawal reloads the page. Remove other Adobe Target installations first."
+	},
+	{
+		"key": "appcues",
+		"label": "Appcues",
+		"hint": "Onboarding flows, checklists and announcements",
+		"category": "experience",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "accountId",
+				"label": "Account ID",
+				"help": "Copy the account ID from your Appcues installation snippet.",
+				"placeholder": "123456",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter an account ID.",
+				"formatError": "Check the account ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "choice",
+				"name": "region",
+				"label": "Data region",
+				"help": "Use the region where your account was created.",
+				"defaultValue": "us",
+				"identifies": true,
+				"options": [
+					{
+						"value": "us",
+						"label": "US",
+						"help": "United States"
+					},
+					{
+						"value": "eu",
+						"label": "EU",
+						"help": "European Union"
+					}
+				]
+			}
+		],
+		"sampleValues": {
+			"accountId": "123456",
+			"region": "us"
+		},
+		"cleanup": {
+			"localStorage": [
+				"apc_ann_errors",
+				"apc_local_id",
+				"apc_user_id",
+				"apc_next_content_id"
+			],
+			"sessionStorage": [
+				"apc_user",
+				"apc_debug_enabled",
+				"apc_debug_url",
+				"apc_curr_flow",
+				"apc_curr_checklist",
+				"apc_cl:*",
+				"apc_followed_test_link"
+			]
+		},
+		"loadNote": "Appcues loads after an explicit Experience opt-in. User identification and flow targeting require your own Appcues setup. Withdrawal resets its user state and reloads the page."
+	},
+	{
+		"key": "wisepops",
+		"label": "Wisepops",
+		"hint": "Onsite popups, campaigns and signup forms",
+		"category": "marketing",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "In Wisepops, open Install Wisepops and copy the loader URL's h value.",
+				"placeholder": "wordpressQa",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a site ID.",
+				"formatError": "Check the site ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "toggle",
+				"name": "browserStorage",
+				"label": "Use local storage",
+				"help": "Store Wisepops visitor data in local storage instead of cookies.",
+				"defaultValue": false
+			}
+		],
+		"sampleValues": {
+			"siteId": "wordpressQa",
+			"browserStorage": false
+		},
+		"cleanup": {
+			"cookies": ["wisepops*"],
+			"localStorage": ["wisepops*"]
+		},
+		"loadNote": "Wisepops loads after an explicit Marketing opt-in. Withdrawal reloads the page to stop campaigns and the running SDK."
+	},
+	{
+		"key": "crisp",
+		"label": "Crisp",
+		"hint": "Live chat widget",
+		"category": "functionality",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "websiteId",
+				"label": "Website ID",
+				"help": "Copy CRISP_WEBSITE_ID from your Crisp installation snippet.",
+				"placeholder": "00000000-1111-4222-8333-444444444444",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a website ID.",
+				"formatError": "Check the website ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "locale",
+				"label": "Widget language",
+				"help": "Optional. Enter a Crisp locale such as en or fr.",
+				"placeholder": "en",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a locale.",
+				"formatError": "Check the locale from your installation settings.",
+				"identifies": false,
+				"required": false,
+				"maxLength": 200,
+				"defaultValue": ""
+			}
+		],
+		"sampleValues": {
+			"websiteId": "00000000-1111-4222-8333-444444444444",
+			"locale": ""
+		},
+		"cleanup": {},
+		"loadNote": "Crisp loads after an explicit Functionality opt-in. Withdrawal reloads the page to stop the widget. Keep another support contact available for visitors who decline."
+	},
+	{
+		"key": "frontChat",
+		"label": "Front Chat",
+		"hint": "Live chat widget",
+		"category": "functionality",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "chatId",
+				"label": "Chat ID",
+				"help": "Copy chatId from your Front Chat channel's Installation tab.",
+				"placeholder": "wordpress-qa",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter a chat ID.",
+				"formatError": "Check the chat ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "toggle",
+				"name": "useDefaultLauncher",
+				"label": "Show the default chat launcher",
+				"help": "Turn this off only when your site provides its own Front Chat launcher.",
+				"defaultValue": true
+			}
+		],
+		"sampleValues": {
+			"chatId": "wordpress-qa",
+			"useDefaultLauncher": true
+		},
+		"cleanup": {},
+		"loadNote": "Front Chat loads after an explicit Functionality opt-in. Withdrawal reloads the page to stop the widget. Front conversation history is retained."
+	},
+	{
+		"key": "intercom",
+		"label": "Intercom",
+		"hint": "Messenger and live chat widget",
+		"category": "functionality",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "appId",
+				"label": "App ID",
+				"help": "Copy app_id from your Intercom installation snippet.",
+				"placeholder": "wordpressqa",
+				"pattern": "/^[A-Za-z0-9_.:-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_.:\\-]{1,200}",
+				"emptyError": "Enter an app ID.",
+				"formatError": "Check the app ID from your installation settings.",
+				"identifies": true,
+				"required": true,
+				"maxLength": 200,
+				"defaultValue": ""
+			},
+			{
+				"kind": "choice",
+				"name": "region",
+				"label": "Data region",
+				"help": "Use the region where your Intercom workspace was created.",
+				"defaultValue": "us",
+				"identifies": true,
+				"options": [
+					{
+						"value": "us",
+						"label": "US",
+						"help": "api-iam.intercom.io"
+					},
+					{
+						"value": "eu",
+						"label": "EU",
+						"help": "api-iam.eu.intercom.io"
+					},
+					{
+						"value": "au",
+						"label": "Australia",
+						"help": "api-iam.au.intercom.io"
+					}
+				]
+			}
+		],
+		"sampleValues": {
+			"appId": "wordpressqa",
+			"region": "us"
+		},
+		"cleanup": {},
+		"loadNote": "Intercom loads after an explicit Functionality opt-in. Withdrawal reloads the page to stop the Messenger. No WordPress user identity is sent by this plugin."
+	}
+]

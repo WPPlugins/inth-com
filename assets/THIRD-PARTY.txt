@@ -1,0 +1,25 @@
+Bundled browser dependencies
+
+Exact package versions and integrity hashes are recorded in
+source/package-lock.json. BUILD-PROVENANCE.json hashes the distributed assets
+and sources. The packages below retain their original licenses.
+
+@inth/sdk and @inth/integrations
+Source: https://github.com/inthhq/inth
+License: Apache-2.0, reproduced in LICENSE-inth.txt
+
+@iabtechlabtcf/core
+Source: https://github.com/InteractiveAdvertisingBureau/iabtcf-es
+License: Apache-2.0, reproduced in LICENSE-inth.txt
+
+base-x
+Source: https://github.com/cryptocoinjs/base-x
+License: MIT, reproduced with its copyright notice in LICENSE-base-x.txt
+
+Valibot
+Source: https://github.com/fabian-hiller/valibot
+License: MIT, reproduced with its copyright notice in LICENSE-valibot.txt
+
+The Inth WordPress adapter is GPL-3.0-or-later. Its license is ../LICENSE.
+These notices describe code bundled with the plugin. Vendor scripts loaded
+after consent are supplied by each vendor and governed by its own terms.

@@ -1,0 +1,897 @@
+[
+	{
+		"key": "gainsightPx",
+		"label": "Gainsight PX",
+		"hint": "Product analytics and in-app engagements",
+		"category": "analytics",
+		"loadNote": "Gainsight PX loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "productKey",
+				"label": "Product key",
+				"help": "Copy the product key from this tool's installation settings.",
+				"placeholder": "AP-WORDPRESS-QA-2",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter product key.",
+				"formatError": "Enter a valid product key.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["apt.uid", "apt.sid"],
+			"localStorage": ["apt.uid", "apt.sid"]
+		},
+		"sampleValues": {
+			"productKey": "AP-WORDPRESS-QA-2"
+		}
+	},
+	{
+		"key": "fullStory",
+		"label": "FullStory",
+		"hint": "Session replay and behavioral analytics",
+		"category": "analytics",
+		"loadNote": "FullStory loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "orgId",
+				"label": "Organization ID",
+				"help": "Copy the organization id from this tool's installation settings.",
+				"placeholder": "o-QATEST-eu1",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter organization id.",
+				"formatError": "Enter a valid organization id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["fs_uid", "fs_cid", "fs_lua"],
+			"sessionStorage": ["_fs_tab_id"]
+		},
+		"sampleValues": {
+			"orgId": "o-QATEST-eu1"
+		}
+	},
+	{
+		"key": "pendo",
+		"label": "Pendo",
+		"hint": "Product analytics and in-app guides",
+		"category": "analytics",
+		"loadNote": "Pendo loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "apiKey",
+				"label": "Public API key",
+				"help": "Copy the public api key from this tool's installation settings.",
+				"placeholder": "wordpress-pendo-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter public api key.",
+				"formatError": "Enter a valid public api key.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["_pendo_*"],
+			"localStorage": ["_pendo_*"]
+		},
+		"sampleValues": {
+			"apiKey": "wordpress-pendo-qa"
+		}
+	},
+	{
+		"key": "luckyOrange",
+		"label": "Lucky Orange",
+		"hint": "Session recordings, heatmaps, chat and surveys",
+		"category": "analytics",
+		"loadNote": "Lucky Orange loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the site id from this tool's installation settings.",
+				"placeholder": "wordpress-lucky-orange-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["lo-*"],
+			"localStorage": ["lo-session", "lo-messenger", "lo-visitor"]
+		},
+		"sampleValues": {
+			"siteId": "wordpress-lucky-orange-qa"
+		}
+	},
+	{
+		"key": "gtag",
+		"label": "Google tag",
+		"hint": "Google Analytics 4, Google Ads or Floodlight",
+		"category": "analytics",
+		"loadNote": "Google loads after explicit Analytics consent for G- IDs, or Marketing consent for AW- and DC- IDs. Withdrawal stops tracking and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "id",
+				"label": "Measurement or tag ID",
+				"help": "Use G- for Google Analytics 4, AW- for Google Ads or DC- for Floodlight. Ads and Floodlight require Marketing consent.",
+				"placeholder": "G-ABC1234567",
+				"pattern": "/^(?:G-[A-Za-z0-9]{4,20}|AW-[0-9]{4,20}|DC-[0-9]{4,20})$/D",
+				"htmlPattern": "(?:G-[A-Za-z0-9]{4,20}|AW-[0-9]{4,20}|DC-[0-9]{4,20})",
+				"emptyError": "Enter measurement or tag id.",
+				"formatError": "Enter a valid measurement or tag id.",
+				"identifies": true,
+				"defaultValue": "",
+				"uppercase": true
+			}
+		],
+		"cleanup": {
+			"cookies": ["_ga", "_ga_*", "_gcl_*"]
+		},
+		"sampleValues": {
+			"id": "G-ABC1234567"
+		}
+	},
+	{
+		"key": "ahrefsAnalytics",
+		"label": "Ahrefs Analytics",
+		"hint": "Cookieless web analytics from Ahrefs",
+		"category": "analytics",
+		"loadNote": "Ahrefs Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "key",
+				"label": "Project key",
+				"help": "Copy the project key from this tool's installation settings.",
+				"placeholder": "wordpress-ahrefs-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter project key.",
+				"formatError": "Enter a valid project key.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"key": "wordpress-ahrefs-qa"
+		}
+	},
+	{
+		"key": "adobeAnalytics",
+		"label": "Adobe Analytics",
+		"hint": "Adobe Experience Platform tags",
+		"category": "analytics",
+		"loadNote": "Adobe Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "scriptUrl",
+				"label": "Tags embed URL",
+				"help": "Use the full HTTPS URL from your installation settings. This URL is public in the page source.",
+				"placeholder": "https://assets.adobedtm.com/wordpress-qa/launch-qa.min.js",
+				"pattern": "/^https:\\/\\/[^\\s<>\"\\x27]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s<>\"\\x27]{1,240}",
+				"emptyError": "Enter tags embed url.",
+				"formatError": "Enter a valid tags embed url.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "url",
+				"required": true
+			}
+		],
+		"cleanup": {
+			"cookies": ["AMCV_*", "AMCVS_*", "s_ecid", "s_sq", "s_vi", "s_fid"]
+		},
+		"sampleValues": {
+			"scriptUrl": "https://assets.adobedtm.com/wordpress-qa/launch-qa.min.js"
+		}
+	},
+	{
+		"key": "amplitude",
+		"label": "Amplitude",
+		"hint": "Product analytics",
+		"category": "analytics",
+		"loadNote": "Amplitude loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "apiKey",
+				"label": "Public API key",
+				"help": "Copy the public api key from this tool's installation settings.",
+				"placeholder": "wordpress-amplitude-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter public api key.",
+				"formatError": "Enter a valid public api key.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["AMP_*"],
+			"localStorage": ["AMP_*"]
+		},
+		"sampleValues": {
+			"apiKey": "wordpress-amplitude-qa"
+		}
+	},
+	{
+		"key": "cloudflareWebAnalytics",
+		"label": "Cloudflare Web Analytics",
+		"hint": "Cookieless analytics from Cloudflare",
+		"category": "analytics",
+		"loadNote": "Cloudflare Web Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "token",
+				"label": "Beacon token",
+				"help": "Copy the beacon token from this tool's installation settings.",
+				"placeholder": "0123456789abcdef0123456789abcdef",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter beacon token.",
+				"formatError": "Enter a valid beacon token.",
+				"identifies": true,
+				"defaultValue": ""
+			},
+			{
+				"kind": "toggle",
+				"name": "spa",
+				"label": "Track client-side navigation",
+				"help": "Keep this on if your theme changes routes without loading a new page.",
+				"defaultValue": true
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"token": "0123456789abcdef0123456789abcdef",
+			"spa": true
+		}
+	},
+	{
+		"key": "microsoft-clarity",
+		"label": "Microsoft Clarity",
+		"hint": "Session replay and heatmaps",
+		"category": "analytics",
+		"loadNote": "Microsoft Clarity loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "id",
+				"label": "Project ID",
+				"help": "In Clarity, open Settings, then Overview, and copy the project ID.",
+				"placeholder": "abcd1234ef",
+				"pattern": "/^[A-Za-z0-9]{1,64}$/D",
+				"htmlPattern": "[A-Za-z0-9]{1,64}",
+				"emptyError": "Enter a project ID.",
+				"formatError": "Enter a valid project ID.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["_clck", "_clsk"]
+		},
+		"sampleValues": {
+			"id": "abcd1234ef"
+		}
+	},
+	{
+		"key": "databuddy",
+		"label": "Databuddy",
+		"hint": "Web analytics",
+		"category": "analytics",
+		"loadNote": "Databuddy loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "clientId",
+				"label": "Client ID",
+				"help": "Copy the client id from this tool's installation settings.",
+				"placeholder": "wordpress-databuddy-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter client id.",
+				"formatError": "Enter a valid client id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"clientId": "wordpress-databuddy-qa"
+		}
+	},
+	{
+		"key": "fathomAnalytics",
+		"label": "Fathom Analytics",
+		"hint": "Privacy-friendly cookieless analytics",
+		"category": "analytics",
+		"loadNote": "Fathom Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "site",
+				"label": "Site ID",
+				"help": "Copy the site id from this tool's installation settings.",
+				"placeholder": "QATESTAB",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"site": "QATESTAB"
+		}
+	},
+	{
+		"key": "heap",
+		"label": "Heap",
+		"hint": "Autocapture product analytics",
+		"category": "analytics",
+		"loadNote": "Heap loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "envId",
+				"label": "Environment ID",
+				"help": "Copy the environment id from this tool's installation settings.",
+				"placeholder": "1234567890",
+				"pattern": "/^[0-9]{1,30}$/D",
+				"htmlPattern": "[0-9]{1,30}",
+				"emptyError": "Enter environment id.",
+				"formatError": "Enter a valid environment id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["_hp2_*"],
+			"localStorage": ["_hp2_*"]
+		},
+		"sampleValues": {
+			"envId": "1234567890"
+		}
+	},
+	{
+		"key": "mixpanelAnalytics",
+		"label": "Mixpanel Analytics",
+		"hint": "Product analytics and funnels",
+		"category": "analytics",
+		"loadNote": "Mixpanel Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "token",
+				"label": "Project token",
+				"help": "Copy the project token from this tool's installation settings.",
+				"placeholder": "0123456789abcdef0123456789abcdef",
+				"pattern": "/^[A-Fa-f0-9]{32}$/D",
+				"htmlPattern": "[A-Fa-f0-9]{32}",
+				"emptyError": "Enter project token.",
+				"formatError": "Enter a valid project token.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["mp_*"],
+			"localStorage": ["mp_*"]
+		},
+		"sampleValues": {
+			"token": "0123456789abcdef0123456789abcdef"
+		}
+	},
+	{
+		"key": "oneDollarStats",
+		"label": "OneDollarStats",
+		"hint": "Website analytics with no API key",
+		"category": "analytics",
+		"loadNote": "OneDollarStats loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [],
+		"cleanup": {},
+		"sampleValues": {}
+	},
+	{
+		"key": "hotjar",
+		"label": "Hotjar",
+		"hint": "Heatmaps and session recordings",
+		"category": "analytics",
+		"loadNote": "Hotjar loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the site id from this tool's installation settings.",
+				"placeholder": "1234567",
+				"pattern": "/^[1-9][0-9]{0,9}$/D",
+				"htmlPattern": "[1-9][0-9]{0,9}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "integer"
+			}
+		],
+		"cleanup": {
+			"cookies": ["_hj*"],
+			"localStorage": ["hj*", "_hj*"],
+			"sessionStorage": ["hj*", "_hj*"]
+		},
+		"sampleValues": {
+			"siteId": "1234567"
+		}
+	},
+	{
+		"key": "logRocket",
+		"label": "LogRocket",
+		"hint": "Session replay and monitoring",
+		"category": "analytics",
+		"loadNote": "LogRocket loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "appId",
+				"label": "App ID",
+				"help": "Copy the app ID in organization/app format from LogRocket setup.",
+				"placeholder": "wordpress/qa",
+				"pattern": "/^[A-Za-z0-9._\\-]+\\/[A-Za-z0-9._\\-]+$/D",
+				"htmlPattern": "[A-Za-z0-9._\\-]+\\/[A-Za-z0-9._\\-]+",
+				"emptyError": "Enter app id.",
+				"formatError": "Enter a valid app id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"cookies": ["_lr_*"],
+			"localStorage": ["_lr_*"]
+		},
+		"sampleValues": {
+			"appId": "wordpress/qa"
+		}
+	},
+	{
+		"key": "matomoAnalytics",
+		"label": "Matomo Analytics",
+		"hint": "Self-hosted or cloud web analytics",
+		"category": "analytics",
+		"loadNote": "Matomo Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "matomoUrl",
+				"label": "Matomo URL",
+				"help": "Use the full HTTPS URL from your installation settings. This URL is public in the page source.",
+				"placeholder": "https://analytics.example.test",
+				"pattern": "/^https:\\/\\/[^\\s<>\"\\x27]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s<>\"\\x27]{1,240}",
+				"emptyError": "Enter matomo url.",
+				"formatError": "Enter a valid matomo url.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "url",
+				"required": true
+			},
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the site id from this tool's installation settings.",
+				"placeholder": "1",
+				"pattern": "/^[1-9][0-9]{0,9}$/D",
+				"htmlPattern": "[1-9][0-9]{0,9}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "integer"
+			}
+		],
+		"cleanup": {
+			"cookies": ["_pk_*"]
+		},
+		"sampleValues": {
+			"matomoUrl": "https://analytics.example.test",
+			"siteId": "1"
+		}
+	},
+	{
+		"key": "posthog",
+		"label": "PostHog",
+		"hint": "Product analytics",
+		"category": "analytics",
+		"loadNote": "PostHog loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "id",
+				"label": "Project token",
+				"help": "Copy the project token from this tool's installation settings.",
+				"placeholder": "phc_12345678901234567890123456789012",
+				"pattern": "/^phc_[A-Za-z0-9]{10,200}$/D",
+				"htmlPattern": "phc_[A-Za-z0-9]{10,200}",
+				"emptyError": "Enter project token.",
+				"formatError": "Enter a valid project token.",
+				"identifies": true,
+				"defaultValue": ""
+			},
+			{
+				"kind": "choice",
+				"name": "region",
+				"label": "Data region",
+				"help": "Use the region where your PostHog project was created.",
+				"defaultValue": "eu",
+				"identifies": true,
+				"options": [
+					{
+						"value": "eu",
+						"label": "EU",
+						"help": "eu.posthog.com"
+					},
+					{
+						"value": "us",
+						"label": "US",
+						"help": "us.posthog.com"
+					}
+				]
+			}
+		],
+		"cleanup": {
+			"cookies": ["ph_*"],
+			"localStorage": ["ph_*"],
+			"sessionStorage": ["ph_*"]
+		},
+		"sampleValues": {
+			"id": "phc_12345678901234567890123456789012",
+			"region": "eu"
+		}
+	},
+	{
+		"key": "promptwatch",
+		"label": "Promptwatch",
+		"hint": "AI traffic analytics",
+		"category": "analytics",
+		"loadNote": "Promptwatch loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "projectId",
+				"label": "Project ID",
+				"help": "Copy the project id from this tool's installation settings.",
+				"placeholder": "wordpress-promptwatch-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter project id.",
+				"formatError": "Enter a valid project id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"projectId": "wordpress-promptwatch-qa"
+		}
+	},
+	{
+		"key": "pirsch",
+		"label": "Pirsch",
+		"hint": "Privacy-friendly cookieless analytics",
+		"category": "analytics",
+		"loadNote": "Pirsch loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "identificationCode",
+				"label": "Identification code",
+				"help": "Copy the identification code from this tool's installation settings.",
+				"placeholder": "wordpress-pirsch-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter identification code.",
+				"formatError": "Enter a valid identification code.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"identificationCode": "wordpress-pirsch-qa"
+		}
+	},
+	{
+		"key": "sentry",
+		"label": "Sentry",
+		"hint": "Error monitoring after consent",
+		"category": "analytics",
+		"loadNote": "Error monitoring starts only after an explicit Analytics opt-in. Session Replay is off. Withdrawal stops monitoring and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "dsn",
+				"label": "Public DSN",
+				"help": "Copy the public client DSN from Sentry project settings. Do not enter an auth token or secret key.",
+				"placeholder": "https://public123@o123.ingest.sentry.io/456",
+				"pattern": "/^https:\\/\\/[A-Za-z0-9]+@[A-Za-z0-9.\\-]+\\/[0-9]{1,30}$/D",
+				"htmlPattern": "https:\\/\\/[A-Za-z0-9]+@[A-Za-z0-9.\\-]+\\/[0-9]{1,30}",
+				"emptyError": "Enter public dsn.",
+				"formatError": "Enter a valid public dsn.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {
+			"sessionStorage": ["sentryReplaySession"]
+		},
+		"sampleValues": {
+			"dsn": "https://public123@o123.ingest.sentry.io/456"
+		}
+	},
+	{
+		"key": "rybbitAnalytics",
+		"label": "Rybbit Analytics",
+		"hint": "Privacy-friendly web analytics",
+		"category": "analytics",
+		"loadNote": "Rybbit Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the site id from this tool's installation settings.",
+				"placeholder": "12345",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id.",
+				"identifies": true,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "analyticsHost",
+				"label": "Self-hosted analytics URL",
+				"help": "Use the full HTTPS URL from your installation settings. This URL is public in the page source.",
+				"placeholder": "https://analytics.example.test",
+				"pattern": "/^https:\\/\\/[^\\s<>\"\\x27]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s<>\"\\x27]{1,240}",
+				"emptyError": "Enter self-hosted analytics url.",
+				"formatError": "Enter a valid self-hosted analytics url.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "url",
+				"required": false
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"siteId": "12345",
+			"analyticsHost": ""
+		}
+	},
+	{
+		"key": "plausibleAnalytics",
+		"label": "Plausible Analytics",
+		"hint": "Cookieless web analytics",
+		"category": "analytics",
+		"loadNote": "Plausible Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "scriptId",
+				"label": "Script ID",
+				"help": "Your Plausible snippet loads pa-<script ID>.js. Copy the part between pa- and .js.",
+				"placeholder": "AbC123xYz",
+				"pattern": "/^[A-Za-z0-9_\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9_\\-]{1,200}",
+				"emptyError": "Enter script id.",
+				"formatError": "Enter a valid script id.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"scriptId": "AbC123xYz"
+		}
+	},
+	{
+		"key": "statableAnalytics",
+		"label": "Statable",
+		"hint": "Cookieless web analytics",
+		"category": "analytics",
+		"loadNote": "Statable loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteId",
+				"label": "Site ID",
+				"help": "Copy the site id from this tool's installation settings.",
+				"placeholder": "12345",
+				"pattern": "/^[1-9][0-9]{0,14}$/D",
+				"htmlPattern": "[1-9][0-9]{0,14}",
+				"emptyError": "Enter site id.",
+				"formatError": "Enter a valid site id.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "integer"
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"siteId": "12345"
+		}
+	},
+	{
+		"key": "umamiAnalytics",
+		"label": "Umami Analytics",
+		"hint": "Open-source cookieless analytics",
+		"category": "analytics",
+		"loadNote": "Umami Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "websiteId",
+				"label": "Website ID",
+				"help": "Copy the website id from this tool's installation settings.",
+				"placeholder": "12345678-1234-1234-1234-123456789012",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter website id.",
+				"formatError": "Enter a valid website id.",
+				"identifies": true,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "scriptUrl",
+				"label": "Self-hosted tracker URL",
+				"help": "Use the full HTTPS URL from your installation settings. This URL is public in the page source.",
+				"placeholder": "https://analytics.example.test/script.js",
+				"pattern": "/^https:\\/\\/[^\\s<>\"\\x27]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s<>\"\\x27]{1,240}",
+				"emptyError": "Enter self-hosted tracker url.",
+				"formatError": "Enter a valid self-hosted tracker url.",
+				"identifies": true,
+				"defaultValue": "",
+				"format": "url",
+				"required": false
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"websiteId": "12345678-1234-1234-1234-123456789012",
+			"scriptUrl": ""
+		}
+	},
+	{
+		"key": "vercelAnalytics",
+		"label": "Vercel Analytics",
+		"hint": "Vercel web analytics",
+		"category": "analytics",
+		"loadNote": "Vercel Analytics loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "dsn",
+				"label": "Public project DSN",
+				"help": "Enable Web Analytics on a Vercel project, then copy its public project DSN. WordPress requires this so reporting works when the site is hosted outside Vercel.",
+				"placeholder": "wordpress-vercel-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter public project dsn.",
+				"formatError": "Enter a valid public project dsn.",
+				"identifies": true,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "endpoint",
+				"label": "Custom ingestion endpoint",
+				"help": "Leave blank to use the project DSN. Use a full HTTPS endpoint only when you have configured a collector or proxy for this project.",
+				"placeholder": "https://analytics.example.test/collect",
+				"pattern": "/^https:\\/\\/[^\\s<>\"\\x27]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s<>\"\\x27]{1,240}",
+				"format": "url",
+				"required": false,
+				"identifies": true,
+				"defaultValue": "",
+				"emptyError": "Enter an ingestion endpoint.",
+				"formatError": "Enter a full HTTPS ingestion endpoint."
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"dsn": "wordpress-vercel-qa",
+			"endpoint": ""
+		}
+	},
+	{
+		"key": "vercelSpeedInsights",
+		"label": "Vercel Speed Insights",
+		"hint": "Web Vitals reports",
+		"category": "analytics",
+		"loadNote": "Vercel Speed Insights loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "dsn",
+				"label": "Public project DSN",
+				"help": "Enable Speed Insights on a Vercel project, then copy its public project DSN. WordPress requires this so reporting works when the site is hosted outside Vercel.",
+				"placeholder": "wordpress-vercel-speed-qa",
+				"pattern": "/^[A-Za-z0-9._:\\-]{1,200}$/D",
+				"htmlPattern": "[A-Za-z0-9._:\\-]{1,200}",
+				"emptyError": "Enter public project dsn.",
+				"formatError": "Enter a valid public project dsn.",
+				"identifies": true,
+				"defaultValue": ""
+			},
+			{
+				"kind": "text",
+				"name": "endpoint",
+				"label": "Custom ingestion endpoint",
+				"help": "Leave blank to use the project DSN. Use a full HTTPS endpoint only when you have configured a collector or proxy for this project.",
+				"placeholder": "https://analytics.example.test/collect",
+				"pattern": "/^https:\\/\\/[^\\s<>\"\\x27]{1,240}$/D",
+				"htmlPattern": "https:\\/\\/[^\\s<>\"\\x27]{1,240}",
+				"format": "url",
+				"required": false,
+				"identifies": true,
+				"defaultValue": "",
+				"emptyError": "Enter an ingestion endpoint.",
+				"formatError": "Enter a full HTTPS ingestion endpoint."
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"dsn": "wordpress-vercel-speed-qa",
+			"endpoint": ""
+		}
+	},
+	{
+		"key": "revnu",
+		"label": "Revnu",
+		"hint": "Product and revenue analytics",
+		"category": "analytics",
+		"loadNote": "Revnu loads after an explicit Analytics opt-in. Withdrawal stops loading and reloads the page.",
+		"fields": [
+			{
+				"kind": "text",
+				"name": "siteKey",
+				"label": "Site key",
+				"help": "Copy the public site key from your Revnu installation settings.",
+				"placeholder": "rk_a1b2c3d4e5f6",
+				"pattern": "/^rk_[A-Za-z0-9_\\-]{1,128}$/D",
+				"htmlPattern": "rk_[A-Za-z0-9_\\-]{1,128}",
+				"emptyError": "Enter site key.",
+				"formatError": "Enter a valid Revnu site key starting with rk_.",
+				"identifies": true,
+				"defaultValue": ""
+			}
+		],
+		"cleanup": {},
+		"sampleValues": {
+			"siteKey": "rk_a1b2c3d4e5f6"
+		}
+	}
+]
