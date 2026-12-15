@@ -1,7 +1,8 @@
 This plugin bundles `@inth/sdk` browser runtime parts (`inth.js`,
-`inth.session.js`, `inth.manifests.js`, `inth.agent.js`) and
+`inth.session.js`, `inth.manifests.js`, `inth.agent.js`,
+`inth.engine.js`, `inth.card.js`, `inth.strip.js`, `inth.pill.js`, `inth.drawer.js`) and
 `@inth/integrations` helpers from the versions recorded in `package-lock.json`.
-Their `^1.0.2` ranges track 1.x patch and minor updates.
+Their caret ranges allow compatible updates when refreshing the lockfile.
 Source: https://github.com/inthhq/inth (packages/sdk and packages/sdk/integrations).
 The browser runtime bundles are copied without modification. `integrations.js`
 bundles the included integration TypeScript, catalogue, and shared

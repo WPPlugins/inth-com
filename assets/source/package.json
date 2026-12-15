@@ -5,10 +5,10 @@
     "build": "node build-runtime.mjs"
   },
   "dependencies": {
-    "@inth/integrations": "^1.0.2",
-    "@inth/sdk": "^1.0.2"
+    "@inth/integrations": "^1.0.9",
+    "@inth/sdk": "^1.0.9"
   },
   "devDependencies": {
-    "esbuild": "0.28.1"
+    "esbuild": "0.28.2"
   }
 }

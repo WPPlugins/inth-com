@@ -4,7 +4,7 @@ Tags: cookie banner, cookie consent, consent management, privacy, google analyti
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,7 +24,7 @@ You can enable 72 optional third-party tools, for example Google Analytics 4 wit
 
 Page caches can retain the public banner configuration. Purge all page/CDN caches after changing the project, a tool's settings, the banner setting or the plugin version.
 
-Exclude inth-consent-runtime, inth-consent-integrations, inth.js, inth.session.js, inth.manifests.js, inth.agent.js, integrations.js, the inline window.inth and window.inthConsentIntegrations configuration and the third-party tool scripts the plugin adds from script delay, combining and execution-changing optimization. The plugin marks its assets and tool scripts with data-no-optimize, data-noptimize and data-cfasync, but those hints do not cover every optimizer. Do not enable a second consent plugin or a duplicate installation of a tool you enable here.
+Exclude inth-consent-runtime, inth-consent-integrations, inth.js, inth.session.js, inth.manifests.js, inth.agent.js, inth.engine.js, inth.card.js, inth.strip.js, inth.pill.js, inth.drawer.js, integrations.js, the inline window.inth and window.inthConsentIntegrations configuration and the third-party tool scripts the plugin adds from script delay, combining and execution-changing optimization. The plugin marks its assets and tool scripts with data-no-optimize, data-noptimize and data-cfasync, but those hints do not cover every optimizer. Do not enable a second consent plugin or a duplicate installation of a tool you enable here.
 
 Verify a fresh visitor, rejection, acceptance, reload and withdrawal on the cached public page. No universal compatibility with optimization plugins is claimed.
 
@@ -181,6 +181,9 @@ Plan limits are enforced by Inth, not bypassed by this plugin. On capped Free pl
 The plugin ships the `@inth/sdk` 1.x browser runtime (`inth.js` and companion parts), readable integration JavaScript (`integrations.js`) and the original integration sources under `assets/source`. `BUILD-PROVENANCE.json` records the bundled runtime version. The source of `@inth/sdk` and `@inth/integrations` is public at https://github.com/inthhq/inth, in `packages/sdk` and `packages/sdk/integrations`. See `assets/source/BUILD.md` for the locked build instructions and `@inth/sdk` attribution.
 
 == Changelog ==
+
+= 1.0.2 =
+Update the bundled Inth consent runtime and integrations to 1.0.9.
 
 = 1.0.1 =
 Distribute through WordPress.org with the plugin slug and text domain inth-com. Updates now arrive through WordPress. An earlier ZIP installed in the inth-consent folder must be deleted before this version runs. Move the admin screens to a top-level Inth menu with Dashboard, Settings and Integrations pages built with the WordPress components. List every optional third-party tool with its host, terms and privacy policy.

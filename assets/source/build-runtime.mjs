@@ -12,6 +12,11 @@ const runtimeFiles = [
 	'inth.session.js',
 	'inth.manifests.js',
 	'inth.agent.js',
+	'inth.engine.js',
+	'inth.card.js',
+	'inth.strip.js',
+	'inth.pill.js',
+	'inth.drawer.js',
 ];
 
 for (const filename of runtimeFiles) {

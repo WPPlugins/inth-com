@@ -147,11 +147,13 @@
   });
 
   // node_modules/@inth/sdk/lib/core/dist/libs/storage-keys.js
-  var STORAGE_KEY_V2, STORAGE_KEY, C15T_STORAGE_KEY, PENDING_SAVES_STORAGE_KEY, C15T_PENDING_SAVES_STORAGE_KEY, SUBJECT_REASSIGNMENTS_STORAGE_KEY, C15T_SUBJECT_REASSIGNMENTS_STORAGE_KEY, EXPERIMENT_STORAGE_KEY, C15T_EXPERIMENT_STORAGE_KEY, JOURNEY_STORAGE_KEY, C15T_JOURNEY_STORAGE_KEY, OPT_OUT_CONFIRMATION_STORAGE_KEY, storage_keys_familyOf, storage_keys_resolveStorageKeys, storage_keys_storageKeyFamilies;
+  var STORAGE_KEY_V2, OUTBOX_V2_KEY, TEST_OUTBOX_V2_KEY, STORAGE_KEY, C15T_STORAGE_KEY, PENDING_SAVES_STORAGE_KEY, C15T_PENDING_SAVES_STORAGE_KEY, SUBJECT_REASSIGNMENTS_STORAGE_KEY, C15T_SUBJECT_REASSIGNMENTS_STORAGE_KEY, EXPERIMENT_STORAGE_KEY, C15T_EXPERIMENT_STORAGE_KEY, JOURNEY_STORAGE_KEY, C15T_JOURNEY_STORAGE_KEY, OPT_OUT_CONFIRMATION_STORAGE_KEY, storage_keys_familyOf, storage_keys_resolveStorageKeys, storage_keys_storageKeyFamilies, UNSETTLED_OUTBOX_CHECK;
   var init_storage_keys = __esm({
     "node_modules/@inth/sdk/lib/core/dist/libs/storage-keys.js"() {
       "use strict";
       STORAGE_KEY_V2 = "inth";
+      OUTBOX_V2_KEY = "inth-outbox-v2";
+      TEST_OUTBOX_V2_KEY = "inth-test-outbox-v2";
       STORAGE_KEY = "privacy-consent-storage";
       C15T_STORAGE_KEY = "c15t";
       PENDING_SAVES_STORAGE_KEY = "inth-pending-consent-saves:v1";
@@ -175,6 +177,7 @@
         const { legacy, ...configured } = keys;
         return [configured, ...legacy];
       };
+      UNSETTLED_OUTBOX_CHECK = `function(){try{var s=localStorage,b=${JSON.stringify([OUTBOX_V2_KEY, TEST_OUTBOX_V2_KEY])},i,j,k,v;for(i=0;i<s.length;i++){k=s.key(i);if(k===null)continue;for(j=0;j<b.length;j++){if(k===b[j]||k.indexOf(b[j]+":")===0||k.indexOf(b[j]+"-pending:")===0){v=s.getItem(k);if(v&&/"acts"\\s*:\\s*\\[\\s*\\{/.test(v))return true}}}}catch(e){}return false}`;
     }
   });
 
@@ -1242,7 +1245,7 @@
   };
   var mount_adoptToRevoke = function(deps, script, snapshot) {
     const started = mount_serverStartedFor(script);
-    if (!started || started.__inthAdopted || started.__inthScript !== script.id) return;
+    if (!started || started.__inthAdopted || started.__inthEarly || started.__inthScript !== script.id) return;
     mount_adoptServerStarted(deps, script, snapshot, started.__inthConsent ?? true, deps.elementIds.resolve(script), started);
     return started;
   };
@@ -14772,6 +14775,9 @@
       const entry = integration(settings);
       return entry ? [entry] : [];
     });
+    for (const entry of entries) {
+      if (entry.measurementId) window[`ga-disable-${entry.measurementId}`] = true;
+    }
     const nonce = document.currentScript instanceof HTMLScriptElement ? document.currentScript.nonce : "";
     connectInthGlobal({
       host: window,

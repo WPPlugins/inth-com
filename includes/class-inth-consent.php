@@ -6,7 +6,7 @@ require_once __DIR__ . '/class-inth-consent-integrations.php';
 final class Inth_Consent {
     private const SETTINGS = 'inth_consent_settings';
     private const TOKENS = 'inth_consent_tokens';
-    private const VERSION = '1.0.1';
+    private const VERSION = '1.0.2';
     private const PAGE = 'inth-consent';
     private const SETTINGS_PAGE = 'inth-consent-settings';
     private const INTEGRATIONS_PAGE = 'inth-consent-integrations';

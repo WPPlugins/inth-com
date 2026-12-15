@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Inth: Cookie Consent Banner
  * Description: Add a cookie consent banner, save visitor choices in Inth, and load configured analytics and ad tools only after explicit opt-in.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Inth

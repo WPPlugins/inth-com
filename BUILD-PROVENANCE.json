@@ -1,9 +1,9 @@
 {
-  "sourceRevision": "e27a3698322681edb95b7a584040269be65782d7",
-  "pluginVersion": "1.0.1",
-  "runtimeVersion": "1.0.2",
-  "runtimeSha256": "aa3cebaa5dcb6cef22bdd092f92b3af183090a1c2877067d5a5810cdc1ab1aad",
-  "sourceLockSha256": "c1d67e4a8314ccee414b778d387d428fd71f629e8febc355aba3623d2b41e6b5",
+  "sourceRevision": "56b9b6ff66a3c8a3822bcc047906093b52acf31c",
+  "pluginVersion": "1.0.2",
+  "runtimeVersion": "1.0.9",
+  "runtimeSha256": "9697857fb60a4d87b90b7b4767e42950ab1b78d9756abe837522b66b6c734944",
+  "sourceLockSha256": "e8e3982b9a25b554b2873491bc55c2091ac7894df324d764694a13777d864809",
   "files": [
     {
       "path": "LICENSE",
@@ -35,7 +35,7 @@
     },
     {
       "path": "assets/integrations.js",
-      "sha256": "7678442395a7affc288868f0279dbdeb8ef855646f39cdf93d506a5a457dd93b"
+      "sha256": "714bcea0aa054311e5f85bd5dca03672afe6229034e5988b38f27a8009ba87fe"
     },
     {
       "path": "assets/inth-logo.svg",
@@ -47,23 +47,43 @@
     },
     {
       "path": "assets/inth.agent.js",
-      "sha256": "c922087dd1be6d1edd7cb558ef3ef506224ada9792b2e5b9d7e5473593e3786b"
+      "sha256": "13e38c3400beb84b882ed66e6bd4cc93bce1f0c692b5a0924d54b4a851b1d789"
+    },
+    {
+      "path": "assets/inth.card.js",
+      "sha256": "a11476921aa15c670ce00ebc8da4b8849af9ea0dcb92521dee712385e929e339"
+    },
+    {
+      "path": "assets/inth.drawer.js",
+      "sha256": "1299d7168f7e71cf05a3e9600e4055fe015e20b574f21f5c5dd21e33db5b455e"
+    },
+    {
+      "path": "assets/inth.engine.js",
+      "sha256": "da98a0d7e7f1e63186bded0984759a1a3eea6fc2c974a26738aa4cc731af29f9"
     },
     {
       "path": "assets/inth.js",
-      "sha256": "aa3cebaa5dcb6cef22bdd092f92b3af183090a1c2877067d5a5810cdc1ab1aad"
+      "sha256": "9697857fb60a4d87b90b7b4767e42950ab1b78d9756abe837522b66b6c734944"
     },
     {
       "path": "assets/inth.manifests.js",
-      "sha256": "21ed98e006f0b29eff316925d01f38b4c2feba0a9912ac09f7342b7ecb9289e2"
+      "sha256": "25b26e9b0a945d18f5397592807758f8b35d4e822d21084c5c9ac4b89c7cf27f"
+    },
+    {
+      "path": "assets/inth.pill.js",
+      "sha256": "5c48f3f9e10ada28b46bcd82162fcb1c53d11ad8ecae8278b8aa4774edd4683d"
     },
     {
       "path": "assets/inth.session.js",
-      "sha256": "e8453cc133d2ee63a2ac1af8f083913760538935d5e8907c1cf45cbfa1060426"
+      "sha256": "ae5ab133dfb611f627af172ba861a9fbedf01e4b0a37c6582f4a7501f4bcedbe"
+    },
+    {
+      "path": "assets/inth.strip.js",
+      "sha256": "9cee7e344d6d7f311813e0d72f9f2c0ccd97f9874e7823f9ebdf5e00ad619b6a"
     },
     {
       "path": "assets/source/BUILD.md",
-      "sha256": "db567b317b6626635bd6391d56c2ff39f54c189b8958bb1d37fc38ac6aa707d1"
+      "sha256": "26a1cd4f5c2c6a52f411b5d3c56e75cea768317597e75b40fb9a29beefb88594"
     },
     {
       "path": "assets/source/admin/app.tsx",
@@ -103,7 +123,7 @@
     },
     {
       "path": "assets/source/build-runtime.mjs",
-      "sha256": "d11e5208b3dc3ebe535df9a57e6964adfab04c8f0058cb6d32ddf3d7d6e3ab83"
+      "sha256": "20a702a1e1f1c2f0b236d8cf17f6b088def26b25e23b4ac94e3eee917d3054b0"
     },
     {
       "path": "assets/source/catalogue/analytics.json",
@@ -143,15 +163,15 @@
     },
     {
       "path": "assets/source/integrations.ts",
-      "sha256": "11430a3d2066164b5dfa92b7ac555e63a6606a58add07264763b867c6df228e4"
+      "sha256": "6ed8bb560207ffc6c53118d40557d1c85dc4d0bda3c15e6fa062025ba246d2f5"
     },
     {
       "path": "assets/source/package-lock.json",
-      "sha256": "c1d67e4a8314ccee414b778d387d428fd71f629e8febc355aba3623d2b41e6b5"
+      "sha256": "e8e3982b9a25b554b2873491bc55c2091ac7894df324d764694a13777d864809"
     },
     {
       "path": "assets/source/package.json",
-      "sha256": "b5b2bb8cd542624c6fff8e069ef6dddc2f0c066260e40d324421254b73ed77a2"
+      "sha256": "c08919d61afa61703a64309e308d24eb6504ac2ae49722b99554cac9ed4d2c70"
     },
     {
       "path": "assets/source/plugin-runtime-browser.ts",
@@ -163,7 +183,7 @@
     },
     {
       "path": "includes/class-inth-consent.php",
-      "sha256": "e92e8532b3e601da0385291f9b868127772b29cd4fee768c5bf31e7a444b2ca4"
+      "sha256": "44de50027b701428e94a2aa2e199ecb73d1ff44e19c8b71336b08262577153e5"
     },
     {
       "path": "includes/integration-catalogue.php",
@@ -171,11 +191,11 @@
     },
     {
       "path": "inth-com.php",
-      "sha256": "de7c2ae9d498a37f67900be874b34e84d5126e9cf10f579538bfe1b2055a550e"
+      "sha256": "06d0aef1ac1c412b863ac5249b7fd469016a2da916a8c7bc216cfcd02e7cceab"
     },
     {
       "path": "readme.txt",
-      "sha256": "c395f4739cea553cccd68614854a24aa0956a0770e07ab7a0df1a48e291b2a02"
+      "sha256": "329b40cb3a2433778988dcbcbd037060a0b2c91e89296be4f3e22e81497b2dfa"
     },
     {
       "path": "uninstall.php",

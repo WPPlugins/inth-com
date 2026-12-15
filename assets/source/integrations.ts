@@ -411,6 +411,11 @@ function boot() {
 		const entry = integration(settings);
 		return entry ? [entry] : [];
 	});
+	// The SDK calls onInit only after the first successful policy response
+	// Start disabled even if initialization fails or the engine never loads
+	for (const entry of entries) {
+		if (entry.measurementId) window[`ga-disable-${entry.measurementId}`] = true;
+	}
 	const nonce =
 		document.currentScript instanceof HTMLScriptElement
 			? document.currentScript.nonce
